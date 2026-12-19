@@ -20,7 +20,7 @@ The loop runs in application code. The model proposes actions; code decides whet
 |---|---|---|---|
 | Reason-act loop | The model alternates between thinking, calling a tool and reading the result, one step at a time. Often called ReAct. | Exploratory tasks where each step depends on the last result. | Wandering; repeated tool calls. Needs iteration limits. |
 | Plan then execute | The model writes a plan first; steps run in order, with re-planning only on failure. | Longer tasks with a predictable shape; plans can be reviewed or approved. | Stale plans when early steps reveal new facts. Allow bounded re-planning. |
-| Reflection | After producing output, the agent (or a separate grader) critiques it against explicit criteria and revises. | Quality matters more than latency, and criteria can be written down. | Endless revision; self-agreement bias. Cap rounds; prefer deterministic checks where possible. |
+| Reflection | After producing output, the agent (or a separate grader) critiques it against explicit criteria and revises. | Quality matters more than latency, and criteria can be written down. | Endless revision; self-preference bias (models tend to rate their own outputs higher). Cap rounds; prefer deterministic or external checks, since models often fail to correct their own reasoning without external feedback. |
 | Router plus specialists | A first step classifies the request and hands it to a specialized prompt or sub-flow. | Distinct request types with different tools or instructions. | Misrouting. Evaluate routing accuracy separately. |
 
 Combine strategies only when evaluation shows the extra steps pay off.
@@ -110,3 +110,14 @@ Design requirements:
 - [ ] State persisted wherever runs pause, run long or have side effects.
 - [ ] Resume never repeats a side effect.
 - [ ] Human-in-the-loop points, timeouts and expiry behavior defined.
+
+## Sources
+
+Last verified: December 2026.
+
+- [Yao et al., ReAct: Synergizing Reasoning and Acting in Language Models (arXiv:2210.03629)](https://arxiv.org/abs/2210.03629): the reason-act loop.
+- [Wang et al., Plan-and-Solve Prompting (arXiv:2305.04091)](https://arxiv.org/abs/2305.04091): planning before executing sub-tasks.
+- [Shinn et al., Reflexion (arXiv:2303.11366)](https://arxiv.org/abs/2303.11366) and [Madaan et al., Self-Refine (arXiv:2303.17651)](https://arxiv.org/abs/2303.17651): reflection and self-critique loops.
+- [Huang et al., Large Language Models Cannot Self-Correct Reasoning Yet (arXiv:2310.01798)](https://arxiv.org/abs/2310.01798): limits of self-correction without external feedback.
+- [Panickssery et al., LLM Evaluators Recognize and Favor Their Own Generations (arXiv:2404.13076)](https://arxiv.org/abs/2404.13076): self-preference bias.
+- [Anthropic, Building effective agents](https://www.anthropic.com/engineering/building-effective-agents): routing and the difference between workflows and agents.

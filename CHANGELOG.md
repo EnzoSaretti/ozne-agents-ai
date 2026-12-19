@@ -4,6 +4,16 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+
+- A dated "Sources" section at the end of every reference, citing papers, specifications and official documentation for its factual claims (39 sources, last verified December 2026). A test enforces the section, and CONTRIBUTING.md documents the format.
+
+### Changed
+
+- Technology selection: AutoGen's repository is now archived and no longer maintained, with no security fixes (0.1.0 described it as in maintenance mode); LangGraph and Microsoft Agent Framework descriptions match their current READMEs.
+- Claims that could not be sourced were hedged or labeled as the project's recommendations, including tool-count effects on selection accuracy, hybrid retrieval, multi-agent token cost (now attributed to Anthropic's reported measurements), LLM-judge biases (position, verbosity, self-enhancement) and OpenTelemetry's GenAI conventions.
+- Deployment patterns name only workflow engines whose determinism rules were checked (Temporal, Azure Durable Functions).
+
 ## [0.1.0] - 2026-12-19
 
 First public release.

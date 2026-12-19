@@ -39,7 +39,7 @@ Use a model with an explicit rubric to grade open-ended outputs.
 
 - Write rubrics with concrete criteria and scales.
 - Calibrate the grader against human labels on a sample and report agreement.
-- Watch for known biases, such as preference for longer answers or for the grader's own style.
+- Watch for documented biases: position (favoring an answer because of where it appears), verbosity (favoring longer answers) and self-enhancement (favoring outputs from the grader's own model).
 
 ### Human Review
 
@@ -75,9 +75,17 @@ When comparing models, prompts or architectures:
 ## Cost and Latency Optimization Levers
 
 - Route simple tasks to smaller, cheaper models.
-- Reduce context size; cache stable prompt prefixes where supported.
+- Reduce context size; cache stable prompt prefixes where the provider supports prompt caching.
 - Parallelize independent steps.
 - Replace model steps with deterministic code where rules suffice.
 - Limit iterations and tool calls per task.
 
 Use [../templates/evaluation-plan.md](../templates/evaluation-plan.md) to document the plan.
+
+## Sources
+
+Last verified: December 2026.
+
+- [Zheng et al., Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena (arXiv:2306.05685)](https://arxiv.org/abs/2306.05685): position, verbosity and self-enhancement biases, and agreement between model judges and humans.
+- [Anthropic, Define success criteria and build evaluations](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests): code-based, model-based and human grading.
+- [Anthropic, Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching): an example of caching repeated prompt prefixes to reduce cost and latency.

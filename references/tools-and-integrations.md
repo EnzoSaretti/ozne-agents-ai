@@ -10,7 +10,7 @@ How to design the tools an agent calls and how to connect agents to APIs, databa
 - **Compact, structured outputs.** Return what the next step needs. Paginate or summarize large results.
 - **Actionable errors.** Error messages should tell the model what went wrong and what it can try next.
 - **Idempotency.** Write operations should be safe to retry, for example through idempotency keys.
-- **Small tool sets.** Large tool lists reduce selection accuracy. Group or route tools when the set grows.
+- **Small tool sets.** Providers report that tool-selection accuracy degrades as the number of available tools grows, and tool definitions consume context. Group or route tools, or load them on demand, when the set grows.
 
 ## Tool Risk Classification
 
@@ -63,13 +63,23 @@ MCP-specific controls:
 
 - **Treat server metadata as untrusted.** Tool names, descriptions and annotations enter the model's context; a malicious or compromised server can use them to inject instructions. The specification tells clients to treat annotations as untrusted unless the server is trusted.
 - **Pin reviewed tool definitions.** A server can change its tool list after review; detect changes and re-review before the new definitions reach the agent.
-- **Get authorization right.** For remote servers, follow the specification's OAuth-based authorization; validate that tokens were issued for your server, and never pass a client's token through to downstream APIs.
-- Read the security best-practices page of the current MCP specification before deployment.
+- **Get authorization right.** Where a remote (HTTP) server uses authorization, follow the specification's OAuth-based flow (authorization is optional in the specification); validate that tokens were issued for your server, and never pass a client's token through to downstream APIs, which the specification forbids.
+- Read the security best-practices page of the current MCP specification before deployment; the specification is revised periodically, so check for the latest version.
 
 ## Provider Tool-Calling
 
-Most major model providers support structured tool or function calling. Keep tool definitions in a provider-neutral form (name, description, JSON Schema for inputs) and adapt them per provider, so the architecture is not locked to one vendor. Verify current provider capabilities in their official documentation before relying on a specific feature.
+Major model providers document structured tool or function calling. Keep tool definitions in a provider-neutral form (name, description, JSON Schema for inputs) and adapt them per provider, so the architecture is not locked to one vendor. Verify current provider capabilities in their official documentation before relying on a specific feature.
 
 ## Tool Execution Monitoring
 
 Log for every call: tool name, validated arguments (with sensitive fields redacted), result status, latency and the agent or run that called it. Track tool success rate as an evaluation metric. See [production-readiness.md](production-readiness.md).
+
+## Sources
+
+Last verified: December 2026.
+
+- [MCP specification, Tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools): tool definitions, list changes, error handling, untrusted annotations and human-in-the-loop guidance.
+- [MCP specification, Authorization](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization): OAuth-based authorization for HTTP transports.
+- [MCP specification, Security best practices](https://modelcontextprotocol.io/specification/2025-11-25/basic/security_best_practices): audience validation and the prohibition of token passthrough.
+- [Anthropic, Writing effective tools for agents](https://www.anthropic.com/engineering/writing-tools-for-agents): clear descriptions, consolidated tools, compact outputs and actionable errors.
+- [Anthropic, Tool search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool): tool-selection accuracy and context cost with large tool sets.

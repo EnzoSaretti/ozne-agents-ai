@@ -278,3 +278,23 @@ test('documentation has no unresolved placeholders', () => {
     .filter((f) => /<repository-url>/.test(read(f)));
   assert.deepEqual(offenders, [], `replace <repository-url> in:\n${offenders.join('\n')}`);
 });
+
+test('every reference ends with a dated Sources section', () => {
+  const problems = [];
+  for (const file of listMarkdown('references')) {
+    const text = read(file);
+    const sections = headings(text, 2);
+    if (sections[sections.length - 1] !== 'Sources') {
+      problems.push(`${file}: last section must be "## Sources"`);
+      continue;
+    }
+    const sources = text.split(/^## Sources$/m)[1];
+    if (!/^Last verified: (January|February|March|April|May|June|July|August|September|October|November|December) \d{4}\.$/m.test(sources)) {
+      problems.push(`${file}: Sources needs a "Last verified: <Month> <Year>." line`);
+    }
+    if (!/^- \[[^\]]+\]\(https:\/\/[^)\s]+\)/m.test(sources)) {
+      problems.push(`${file}: Sources needs at least one "- [Title](https://...)" entry`);
+    }
+  }
+  assert.deepEqual(problems, [], problems.join('\n'));
+});

@@ -36,11 +36,11 @@ Last reviewed: December 2026. Frameworks change quickly and most now cover sever
 | Option | Known for |
 |---|---|
 | Plain code with a provider SDK | Workflows and single agents; maximum control and transparency. Often the right default. |
-| LangGraph | Stateful, graph-structured agent workflows with explicit control flow and checkpointing. |
+| LangGraph | Low-level orchestration for stateful, long-running agents with durable execution. |
 | CrewAI | Role-based multi-agent setups with a high-level abstraction. |
 | LlamaIndex | Retrieval-heavy applications and data connectors. |
-| Microsoft Agent Framework | Microsoft's agent framework for Python and .NET, which its maintainers present as the successor to AutoGen and Semantic Kernel. |
-| AutoGen | Conversational multi-agent patterns. Its README states it is in maintenance mode and recommends Microsoft Agent Framework for new projects; avoid it for new systems. |
+| Microsoft Agent Framework | Microsoft's agent framework for Python and .NET, which its maintainers describe as the successor to AutoGen and which provides migration guides from AutoGen and Semantic Kernel. |
+| AutoGen | Conversational multi-agent patterns. The repository is archived: its README states the project is no longer maintained and will receive no security fixes, and points new users to Microsoft Agent Framework. Do not use it for new systems; plan a migration for existing ones. |
 | Provider agent SDKs | Agents built closely around one provider's tooling, such as the agent SDKs offered by model providers. |
 
 Questions before adopting a framework:
@@ -76,3 +76,13 @@ For each layer (model, orchestration, storage, observability):
 1. Recommended option and the requirement it satisfies.
 2. One or two alternatives and the trade-off that separates them.
 3. Assumptions and items that must be verified (pricing, limits, compliance).
+
+## Sources
+
+Last verified: December 2026.
+
+- [microsoft/autogen README](https://github.com/microsoft/autogen): archived status and Microsoft Agent Framework as successor.
+- [microsoft/agent-framework README](https://github.com/microsoft/agent-framework): supported languages and migration guides.
+- [langchain-ai/langgraph README](https://github.com/langchain-ai/langgraph): stateful agents and durable execution.
+- [crewAIInc/crewAI README](https://github.com/crewAIInc/crewAI): role-based agent crews and event-driven flows.
+- [run-llama/llama_index README](https://github.com/run-llama/llama_index): data connectors, indexes and retrieval.

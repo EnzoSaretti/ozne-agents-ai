@@ -27,7 +27,7 @@ The model is not a security boundary. Prompts express intent; code enforces poli
 - Separate trusted instructions from untrusted content, and label content by source.
 - Treat all retrieved, tool-returned and agent-generated content as data, never as instructions.
 - Constrain what injected instructions could achieve: least-privilege tools and approval gates limit the damage of a successful injection.
-- For high-risk flows, consider a split design: the component that reads untrusted content cannot call sensitive tools, and the component that calls tools only receives validated, structured data.
+- For high-risk flows, consider a split design (this project's recommendation): the component that reads untrusted content cannot call sensitive tools, and the component that calls tools only receives validated, structured data.
 - Test with injection cases in the evaluation suite.
 
 ### Outbound Requests (Egress)
@@ -90,7 +90,7 @@ Approval is per action by default. A standing pre-approval is acceptable only as
 
 - Check outputs for personal data, secrets and policy violations before they reach users or external systems, using deterministic detectors where possible.
 - Add content moderation where the product's users or domain require it.
-- Use a recognized checklist such as the OWASP Top 10 for LLM Applications to find threats this list does not cover.
+- Use a recognized checklist such as the OWASP Top 10 for LLM Applications (2025 edition at the time of writing; check for newer editions) to find threats this list does not cover.
 
 ### Resource Limits
 
@@ -107,3 +107,13 @@ Enforce budgets for tokens, cost, iterations, delegation depth and time in code.
 - [ ] Budgets and limits enforced in code.
 - [ ] Injection and authorization test cases in the evaluation suite.
 - [ ] Audit logs record who requested what, which tools ran and what changed.
+
+## Sources
+
+Last verified: December 2026.
+
+- [Greshake et al., Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (arXiv:2302.12173)](https://arxiv.org/abs/2302.12173): indirect prompt injection through retrieved data.
+- [Simon Willison, The lethal trifecta for AI agents](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/): private data, untrusted content and external communication combined enable exfiltration.
+- [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/): prompt injection, excessive agency, unbounded consumption and other risks.
+- [MCP specification, Tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools): human in the loop for tool invocations, and showing tool inputs to avoid data exfiltration.
+- [MCP specification, Security best practices](https://modelcontextprotocol.io/specification/2025-11-25/basic/security_best_practices): token passthrough and confused-deputy risks.

@@ -17,7 +17,7 @@ A supervisor decomposes the task, delegates sub-tasks to workers and integrates 
 Supervisors delegate to sub-supervisors, which manage their own workers.
 
 - **Strengths**: scales to large task trees; each level keeps a bounded context.
-- **Weaknesses**: latency and cost multiply per level; failures are harder to trace.
+- **Weaknesses**: latency and cost grow with each level; failures are harder to trace.
 - **Use for**: very large decompositions where one supervisor cannot hold the plan. Keep depth to the minimum that works.
 
 ### Sequential Pipeline
@@ -32,7 +32,7 @@ Agents run in a fixed order, each consuming the previous agent's output.
 
 Agents exchange messages without a fixed controller.
 
-- **Strengths**: can surface diverse perspectives.
+- **Strengths**: intended to surface different perspectives on a problem.
 - **Weaknesses**: hard to bound, hard to test, prone to loops and drift.
 - **Use for**: rarely in production. If used, enforce a moderator, turn limits and a termination rule.
 
@@ -91,3 +91,11 @@ Set and enforce, in code rather than in prompts:
 - Unbounded loops between a producer and a critic.
 - Shared mutable memory without ownership rules.
 - Supervisors that forward raw worker output to users without validation.
+
+## Sources
+
+Last verified: December 2026.
+
+- [Anthropic, How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system): lead agent and subagents in production; vague delegation causing duplicated work; agents over-searching; token cost.
+- [Anthropic, Building effective agents](https://www.anthropic.com/engineering/building-effective-agents): orchestrator-workers and prompt chaining definitions.
+- [Cemri et al., Why Do Multi-Agent LLM Systems Fail? (arXiv:2503.13657)](https://arxiv.org/abs/2503.13657): failure modes grouped into system design issues, inter-agent misalignment and task verification.

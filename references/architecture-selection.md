@@ -32,7 +32,7 @@ Answer these in order. The first "yes" marks the rung; stop there.
 - **Evaluator-optimizer**: one call produces output, another critiques it against explicit criteria, bounded by a maximum number of iterations.
 - **Orchestrator-workers**: a model breaks the task into sub-tasks decided at runtime and delegates them to workers. Use it only when the sub-tasks cannot be known in advance; when they can, use parallelization driven by code.
 
-These patterns usually deliver most of the value of "agents" with lower cost, latency and risk.
+Start with the simplest pattern that works and add agentic complexity only when it measurably improves results: agents trade higher latency and cost for flexibility.
 
 ## Agents Under Deterministic Control
 
@@ -59,7 +59,7 @@ Valid reasons, each of which should be stated explicitly in the architecture doc
 - **Model specialization**: sub-tasks need different models for cost or capability reasons.
 - **Independent verification**: a reviewer must not share the producer's context or bias.
 
-Costs to weigh against those reasons: more tokens, more latency per hop, harder debugging, coordination failures and more surface for prompt injection to propagate.
+Costs to weigh against those reasons: more tokens (Anthropic reported that its multi-agent research system used about 15 times the tokens of a chat interaction), more latency per hop, harder debugging, coordination failures (one study catalogued 14 failure modes of multi-agent LLM systems, many caused by system design rather than model limits) and more places where injected content can spread between agents.
 
 See [multi-agent-patterns.md](multi-agent-patterns.md) for topologies and contracts.
 
@@ -70,3 +70,11 @@ Every recommendation states:
 - The selected rung and why.
 - Which lower rungs were considered and the specific requirement each failed.
 - What evidence would justify moving up or down a rung later.
+
+## Sources
+
+Last verified: December 2026.
+
+- [Anthropic, Building effective agents](https://www.anthropic.com/engineering/building-effective-agents): definitions of prompt chaining, routing, parallelization, orchestrator-workers and evaluator-optimizer; the distinction between workflows and agents; starting simple.
+- [Anthropic, How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system): when multi-agent systems help (parallel work, information beyond one context window) and their token cost.
+- [Cemri et al., Why Do Multi-Agent LLM Systems Fail? (arXiv:2503.13657)](https://arxiv.org/abs/2503.13657): taxonomy of multi-agent failure modes.

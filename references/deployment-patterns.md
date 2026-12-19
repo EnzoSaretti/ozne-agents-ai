@@ -29,14 +29,14 @@ Check the current limits of the chosen platform (execution time, memory, concurr
 
 Use a durable approach when runs must survive restarts or wait for external input:
 
-- Workflow engines (for example Temporal, or cloud step-function and durable-function services) record each step and replay or resume after failure.
+- Workflow engines (for example Temporal or Azure Durable Functions) record each step and replay or resume after failure. Cloud providers offer similar managed services; check how each one persists and resumes state.
 - A simpler alternative is a run table plus a queue: each step reads state, does one unit of work, writes a checkpoint and enqueues the next step.
 
 Either way:
 
 - Make each step idempotent; retries are normal.
 - Keep model calls and tool calls as separate recorded steps so a retry does not repeat a completed side effect.
-- Engines that resume by replaying history require deterministic workflow code. Model calls, tool calls, clocks and random values must run in the engine's side-effect steps (often called activities), never directly in workflow code. Check the chosen engine's documentation for its exact rules.
+- Engines that resume by replaying history require deterministic workflow code. Model calls, tool calls and other I/O must run in the engine's side-effect steps (often called activities), and clocks and random values must come from activities or the engine's replay-safe APIs, never directly from workflow code. Check the chosen engine's documentation for its exact rules.
 - Model human approvals as waiting for an external event, not as a blocked thread. See [agent-loops-and-state.md](agent-loops-and-state.md).
 
 ## Streaming to Users
@@ -73,3 +73,13 @@ Either way:
 - [ ] Durability requirement: what happens if the process dies mid-run.
 - [ ] Data residency and tenant isolation requirements.
 - [ ] Existing infrastructure the team already operates.
+
+## Sources
+
+Last verified: December 2026.
+
+- [Temporal, Workflow Definition](https://docs.temporal.io/workflow-definition): deterministic workflow code, with external calls in activities.
+- [Microsoft, Durable orchestrator code constraints](https://learn.microsoft.com/en-us/azure/azure-functions/durable/durable-functions-code-constraints): replay and determinism rules for Azure Durable Functions.
+- [AWS Lambda, Lambda execution environment lifecycle](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html) and [Configure Lambda function timeout](https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html): cold starts and per-invocation time limits on one serverless platform.
+- [MDN, Using server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events) and [MDN, The WebSocket API](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API): one-way and two-way streaming transports.
+- [AWS Prescriptive Guidance, Retry with backoff pattern](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/retry-backoff.html): idempotency for retried steps.

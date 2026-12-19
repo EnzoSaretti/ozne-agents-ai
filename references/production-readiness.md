@@ -13,7 +13,7 @@ Capture a trace per run that links every step:
 - Each tool call: tool, arguments (redacted), result status, latency.
 - Each delegation between agents, with parent-child relationships.
 
-OpenTelemetry is a widely used, vendor-neutral standard for traces and metrics; many LLM observability tools can ingest or export it. OpenTelemetry also publishes semantic conventions for generative AI (model calls, agents, tools); check their current stability status before depending on specific attribute names.
+OpenTelemetry is an open-source, vendor-neutral observability framework for traces, metrics and logs; it is not a storage backend. Its semantic conventions for generative AI (model calls, agents and related operations) are maintained in a separate repository and were still evolving when last checked; confirm their stability status before depending on specific attribute names.
 
 ### Logging
 
@@ -77,7 +77,7 @@ See [security.md](security.md).
 
 ## Cost Control
 
-- Estimate cost per task as the sum over every model call in the task: input tokens × input price + cached input tokens × cached price + output tokens (including any billed reasoning tokens) × output price, plus tool and infrastructure costs. In an agent loop the context is re-sent and grows each turn, so later calls cost more than early ones; multi-agent fan-out multiplies calls. Measure from traces of realistic runs rather than multiplying an average, and use current provider pricing.
+- Estimate cost per task as the sum over every model call in the task: input tokens × input price + cached input tokens × cached price (where the provider offers prompt caching) + output tokens × output price (including reasoning tokens where the provider bills them as output), plus tool and infrastructure costs. With stateless model APIs the conversation is sent again on every call, so in an agent loop later calls usually cost more than early ones; multi-agent fan-out multiplies calls. Measure from traces of realistic runs rather than multiplying an average, and use current provider pricing.
 - Set per-run and per-period budgets with hard limits.
 - Attribute cost by feature, customer or agent.
 - Apply the optimization levers in [evaluation.md](evaluation.md).
@@ -100,3 +100,13 @@ See [security.md](security.md).
 - [ ] Evaluation suite gates deployment.
 - [ ] Budgets enforced.
 - [ ] Approval workflow staffed and documented.
+
+## Sources
+
+Last verified: December 2026.
+
+- [OpenTelemetry, What is OpenTelemetry?](https://opentelemetry.io/docs/what-is-opentelemetry/): vendor-neutral framework for traces, metrics and logs.
+- [OpenTelemetry semantic conventions for generative AI](https://github.com/open-telemetry/semantic-conventions-genai): conventions for model, agent and related spans and metrics.
+- [AWS Builders' Library, Timeouts, retries and backoff with jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/): exponential backoff, jitter and capped retries.
+- [AWS Prescriptive Guidance, Retry with backoff pattern](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/retry-backoff.html): retried operations should be idempotent.
+- [Anthropic, Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching): cached input priced differently from regular input.
