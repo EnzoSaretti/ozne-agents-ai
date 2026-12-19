@@ -4,13 +4,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
-### Changed
-
-- Sources: five Anthropic articles (eight citations in the references) moved permanently from `/engineering/` to `/research/`; the links now point to the new addresses. Found by `npm run check:links`. The "Last verified" dates are unchanged because not every source in those files was rechecked.
-
 ## [0.3.0] - 2026-12-19
-
-Prepared locally; not tagged or published.
 
 ### Added
 
@@ -35,6 +29,7 @@ Prepared locally; not tagged or published.
 - `scripts/run-evals.mjs`: shared code moved to `scripts/lib/`; command line, output and grading are unchanged. `parseStream` additionally returns the session's init data, usage and duration.
 - CI test workflow also checks that the benchmark plan loads and that Sources are well formed; the matrix of Ubuntu and Windows with Node.js 22, 24 and 26 is unchanged.
 - CONTRIBUTING.md, SECURITY.md and CLAUDE.md describe the new scripts, directories and commands.
+- Sources: five Anthropic articles (eight citations in the references) moved permanently from `/engineering/` to `/research/`; the links now point to the new addresses. Found by `npm run check:links`. The "Last verified" dates are unchanged because not every source in those files was rechecked.
 
 ### Notes
 
