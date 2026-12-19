@@ -1,0 +1,9 @@
+{
+  "description": "Settings for scripts/check-links.mjs. URLs are read from the Sources sections of references/*.md; this file lists only exceptions, never the URLs themselves.",
+  "timeoutMs": 15000,
+  "retries": 2,
+  "maxRedirects": 5,
+  "concurrency": 4,
+  "perHostDelayMs": 500,
+  "ignore": []
+}

@@ -21,124 +21,28 @@
 //   node scripts/run-evals.mjs --model <model>        pass a model to claude
 //   node scripts/run-evals.mjs --grade <results-dir>  re-grade saved outputs without calling Claude
 
-import { spawn } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync, existsSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {
+  SKILL_NAME, LEVELS, VERDICTS, DEFAULT_TIMEOUT_MS, markerInstruction, parseStream, skillWasUsed, claudeArgs, runClaude,
+} from './lib/claude.mjs';
+import { gradeOutput } from './lib/grade.mjs';
 
-export const SKILL_NAME = 'ozne-agents-ai';
-export const LEVELS = ['deterministic', 'single-call', 'hybrid-workflow', 'single-agent', 'multi-agent'];
-export const VERDICTS = ['sound', 'sound-with-changes', 'needs-redesign'];
+// Re-exported so tests and other scripts keep importing them from here.
+export { SKILL_NAME, LEVELS, VERDICTS, markerInstruction, parseStream, skillWasUsed, claudeArgs, gradeOutput };
+
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const CASES_FILE = join(REPO_ROOT, 'evals', 'cases.json');
 const RESULTS_DIR = join(REPO_ROOT, 'evals', 'results');
-const TIMEOUT_MS = 10 * 60 * 1000;
 
 export function loadCases(file = CASES_FILE) {
   return JSON.parse(readFileSync(file, 'utf8')).cases;
 }
 
-/** The text appended to every prompt so the grader can read the decision reliably. */
-export function markerInstruction(caseDef) {
-  return caseDef.mode === 'review'
-    ? `\n\nAt the very end of your answer, add one line exactly in the form "REVIEW_VERDICT: <${VERDICTS.join('|')}>".`
-    : `\n\nAt the very end of your answer, add one line exactly in the form "ARCHITECTURE_LEVEL: <${LEVELS.join('|')}>".`;
-}
-
-/**
- * Parse `claude -p --output-format stream-json --verbose` output.
- * Returns { text, toolUses: [{ name, input }], costUsd, turns }.
- * Falls back to treating the whole output as plain text if no JSON events are found.
- */
-export function parseStream(raw) {
-  const toolUses = [];
-  let text = '';
-  let costUsd = null;
-  let turns = null;
-  let sawJson = false;
-  for (const line of raw.split(/\r?\n/)) {
-    if (!line.trim().startsWith('{')) continue;
-    let event;
-    try { event = JSON.parse(line); } catch { continue; }
-    sawJson = true;
-    const content = event?.message?.content;
-    if (event.type === 'assistant' && Array.isArray(content)) {
-      for (const block of content) {
-        if (block?.type === 'tool_use') toolUses.push({ name: block.name, input: block.input ?? {} });
-      }
-    }
-    if (event.type === 'result') {
-      if (typeof event.result === 'string') text = event.result;
-      if (typeof event.total_cost_usd === 'number') costUsd = event.total_cost_usd;
-      if (typeof event.num_turns === 'number') turns = event.num_turns;
-    }
-  }
-  if (!sawJson) text = raw;
-  return { text, toolUses, costUsd, turns };
-}
-
-export function skillWasUsed(toolUses) {
-  return toolUses.some((t) => t.name === 'Skill' && String(t.input?.skill ?? t.input?.name ?? '').endsWith(SKILL_NAME));
-}
-
-/** Grade one answer. Returns { pass, checks: [{ name, pass, detail }] }. */
-export function gradeOutput(caseDef, { text, toolUses = [] }) {
-  const checks = [];
-  checks.push({ name: 'skill used', pass: skillWasUsed(toolUses), detail: toolUses.map((t) => t.name).join(', ') || 'no tool calls' });
-
-  const markerName = caseDef.mode === 'review' ? 'REVIEW_VERDICT' : 'ARCHITECTURE_LEVEL';
-  const expected = caseDef.mode === 'review' ? caseDef.expected_verdicts : caseDef.expected_levels;
-  const markers = [...text.matchAll(new RegExp(`${markerName}:\\s*\\**\\s*([a-z-]+)`, 'gi'))];
-  const decided = markers.length ? markers[markers.length - 1][1].toLowerCase() : null;
-  checks.push({
-    name: caseDef.mode === 'review' ? 'verdict' : 'architecture level',
-    pass: decided !== null && expected.includes(decided),
-    detail: `got ${decided ?? 'no marker'}; expected ${expected.join(' or ')}`,
-  });
-
-  for (const pattern of caseDef.must_mention ?? []) {
-    checks.push({ name: `mentions /${pattern}/`, pass: new RegExp(pattern, 'i').test(text), detail: '' });
-  }
-  for (const pattern of caseDef.must_not_mention ?? []) {
-    checks.push({ name: `avoids /${pattern}/`, pass: !new RegExp(pattern, 'i').test(text), detail: '' });
-  }
-  return { pass: checks.every((c) => c.pass), checks };
-}
-
-export function claudeArgs(model) {
-  const args = [
-    '-p',
-    '--output-format', 'stream-json',
-    '--verbose',
-    '--no-session-persistence',
-    '--allowedTools', 'Skill', 'Read',
-    '--disallowedTools', 'Bash', 'Edit', 'Write', 'NotebookEdit', 'WebFetch', 'WebSearch',
-    // Ignore every MCP server from the user's environment so results do not depend on local connectors.
-    '--strict-mcp-config', '--mcp-config', '{"mcpServers":{}}',
-  ];
-  if (model) args.push('--model', model);
-  return args;
-}
-
-function runClaude(prompt, model) {
-  const cwd = mkdtempSync(join(tmpdir(), 'ozne-eval-'));
-  return new Promise((resolvePromise, reject) => {
-    const child = spawn('claude', claudeArgs(model), { cwd, stdio: ['pipe', 'pipe', 'pipe'] });
-    let stdout = '';
-    let stderr = '';
-    const timer = setTimeout(() => { child.kill(); reject(new Error('timed out')); }, TIMEOUT_MS);
-    child.stdout.on('data', (d) => { stdout += d; });
-    child.stderr.on('data', (d) => { stderr += d; });
-    child.on('error', (err) => { clearTimeout(timer); reject(err); });
-    child.on('close', (code) => {
-      clearTimeout(timer);
-      rmSync(cwd, { recursive: true, force: true });
-      if (code !== 0 && !stdout) reject(new Error(`claude exited with ${code}: ${stderr.trim()}`));
-      else resolvePromise(stdout);
-    });
-    child.stdin.end(prompt);
-  });
+async function runCase(prompt, model) {
+  const { stdout } = await runClaude(prompt, { args: claudeArgs(model), timeoutMs: DEFAULT_TIMEOUT_MS });
+  return stdout;
 }
 
 function printResult(id, grade, extra = '') {
@@ -203,7 +107,7 @@ async function main() {
   const results = [];
   for (const c of cases) {
     try {
-      const raw = await runClaude(c.prompt + markerInstruction(c), opts.model);
+      const raw = await runCase(c.prompt + markerInstruction(c), opts.model);
       writeFileSync(join(runDir, `${c.id}.jsonl`), raw);
       const parsed = parseStream(raw);
       writeFileSync(join(runDir, `${c.id}.md`), parsed.text);

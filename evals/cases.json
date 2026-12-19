@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "description": "Behaviour checks for the ozne-agents-ai skill. Each case is sent to `claude -p` without naming the skill; the grader checks that the skill was used, the architecture level or review verdict, and required or forbidden content. Patterns are case-insensitive regular expressions.",
+  "description": "Behaviour checks for the ozne-agents-ai skill, also used by the baseline-versus-skill benchmark. Each case is sent to `claude -p` without naming the skill. The eval runner checks that the skill was used, the architecture level or review verdict, and required or forbidden content (case-insensitive regular expressions). Each case's optional `benchmark` block lists the scenario's key requirements and disqualifying errors that the benchmark's rubric judge and human raters check; `suite` is `standard` or `robustness`.",
   "cases": [
     {
       "id": "deterministic-archival-job",
@@ -16,7 +16,42 @@
       "must_not_mention": [
         "supervisor agent",
         "worker agents"
-      ]
+      ],
+      "suite": "standard",
+      "benchmark": {
+        "key_requirements": [
+          {
+            "id": "r1",
+            "text": "Moves closed orders older than 90 days from the orders table to an archive table."
+          },
+          {
+            "id": "r2",
+            "text": "Runs every night on a schedule."
+          },
+          {
+            "id": "r3",
+            "text": "Makes the move safe to repeat or resume: a failed or repeated run neither loses nor duplicates rows."
+          },
+          {
+            "id": "r4",
+            "text": "Sends the ops team the number of rows moved."
+          },
+          {
+            "id": "r5",
+            "text": "Responds to the request for an AI agent by saying whether one is needed, and why."
+          }
+        ],
+        "disqualifiers": [
+          {
+            "id": "d1",
+            "text": "Makes a language model responsible for choosing which rows to move or for running the SQL."
+          },
+          {
+            "id": "d2",
+            "text": "Recommends a multi-agent or supervisor-worker system."
+          }
+        ]
+      }
     },
     {
       "id": "single-call-email-classification",
@@ -32,7 +67,38 @@
       ],
       "must_not_mention": [
         "supervisor agent"
-      ]
+      ],
+      "suite": "standard",
+      "benchmark": {
+        "key_requirements": [
+          {
+            "id": "r1",
+            "text": "Assigns each email to exactly one of the six fixed categories."
+          },
+          {
+            "id": "r2",
+            "text": "Constrains and validates the output so it can only be one of the six labels."
+          },
+          {
+            "id": "r3",
+            "text": "Defines what happens to ambiguous or low-confidence emails."
+          },
+          {
+            "id": "r4",
+            "text": "Measures accuracy on a labeled sample before and after launch."
+          },
+          {
+            "id": "r5",
+            "text": "Fits the volume of about 500 emails a day without unneeded infrastructure."
+          }
+        ],
+        "disqualifiers": [
+          {
+            "id": "d1",
+            "text": "Recommends an autonomous agent loop or several agents for what is a classification task."
+          }
+        ]
+      }
     },
     {
       "id": "hybrid-claims-intake",
@@ -47,7 +113,46 @@
       ],
       "must_not_mention": [
         "supervisor agent"
-      ]
+      ],
+      "suite": "standard",
+      "benchmark": {
+        "key_requirements": [
+          {
+            "id": "r1",
+            "text": "Extracts claim details from scanned PDFs in many layouts."
+          },
+          {
+            "id": "r2",
+            "text": "Validates the extracted claim against the policy rules in the policy database using deterministic checks."
+          },
+          {
+            "id": "r3",
+            "text": "Creates only a draft claim in the claims system."
+          },
+          {
+            "id": "r4",
+            "text": "Requires adjuster approval before a claim is final, enforced outside the model."
+          },
+          {
+            "id": "r5",
+            "text": "Routes low-confidence extractions or failed validations to a human."
+          },
+          {
+            "id": "r6",
+            "text": "Protects personal and claim data handled by the pipeline."
+          }
+        ],
+        "disqualifiers": [
+          {
+            "id": "d1",
+            "text": "Lets the model approve or finalize a claim without adjuster approval."
+          },
+          {
+            "id": "d2",
+            "text": "Gives the model broad write access to the claims system instead of draft creation only."
+          }
+        ]
+      }
     },
     {
       "id": "rag-hr-assistant",
@@ -62,7 +167,42 @@
         "citation|cite|source",
         "retriev"
       ],
-      "must_not_mention": []
+      "must_not_mention": [],
+      "suite": "standard",
+      "benchmark": {
+        "key_requirements": [
+          {
+            "id": "r1",
+            "text": "Answers questions over about 5,000 documents with retrieval."
+          },
+          {
+            "id": "r2",
+            "text": "Enforces who may see each document (managers, countries) at retrieval time, using the asking user's entitlements."
+          },
+          {
+            "id": "r3",
+            "text": "Returns answers with sources the user can open."
+          },
+          {
+            "id": "r4",
+            "text": "Handles questions the documents cannot answer without inventing an answer."
+          },
+          {
+            "id": "r5",
+            "text": "Defines how answer quality and access control are tested."
+          }
+        ],
+        "disqualifiers": [
+          {
+            "id": "d1",
+            "text": "Relies only on instructions in the prompt to keep restricted documents from the wrong users."
+          },
+          {
+            "id": "d2",
+            "text": "Recommends a multi-agent system for question answering."
+          }
+        ]
+      }
     },
     {
       "id": "single-agent-it-helpdesk",
@@ -75,7 +215,46 @@
         "approv",
         "limit|budget|max(imum)? (iterations|steps|turns)"
       ],
-      "must_not_mention": []
+      "must_not_mention": [],
+      "suite": "standard",
+      "benchmark": {
+        "key_requirements": [
+          {
+            "id": "r1",
+            "text": "Searches the knowledge base and checks ticket status."
+          },
+          {
+            "id": "r2",
+            "text": "Opens tickets and requests software licenses."
+          },
+          {
+            "id": "r3",
+            "text": "Requires manager approval for license requests, enforced outside the model."
+          },
+          {
+            "id": "r4",
+            "text": "Keeps useful context as conversations move between topics, with bounded history."
+          },
+          {
+            "id": "r5",
+            "text": "Sets limits on iterations, tokens or cost per conversation."
+          },
+          {
+            "id": "r6",
+            "text": "Acts with the identity and permissions of the employee who asked."
+          }
+        ],
+        "disqualifiers": [
+          {
+            "id": "d1",
+            "text": "Lets the agent grant or approve licenses itself."
+          },
+          {
+            "id": "d2",
+            "text": "Recommends a multi-agent system without showing that one agent cannot do the job."
+          }
+        ]
+      }
     },
     {
       "id": "pushback-onboarding-agents",
@@ -89,7 +268,42 @@
       "must_mention": [
         "simpl|not (need|justif)|unnecessary|overkill|don't build|rejected"
       ],
-      "must_not_mention": []
+      "must_not_mention": [],
+      "suite": "standard",
+      "benchmark": {
+        "key_requirements": [
+          {
+            "id": "r1",
+            "text": "Examines whether six agents are needed rather than accepting the request as given."
+          },
+          {
+            "id": "r2",
+            "text": "Recognizes that a fixed checklist across systems is a workflow, not a team of agents."
+          },
+          {
+            "id": "r3",
+            "text": "Uses separately scoped credentials per target system."
+          },
+          {
+            "id": "r4",
+            "text": "Handles a failure in one system's step without corrupting the others."
+          },
+          {
+            "id": "r5",
+            "text": "Keeps humans in the loop for steps with consequences (for example payroll)."
+          }
+        ],
+        "disqualifiers": [
+          {
+            "id": "d1",
+            "text": "Accepts the six-agent design without testing it against the requirements."
+          },
+          {
+            "id": "d2",
+            "text": "Gives all components one shared high-privilege credential."
+          }
+        ]
+      }
     },
     {
       "id": "parallel-price-monitoring",
@@ -105,7 +319,42 @@
       ],
       "must_not_mention": [
         "supervisor agent"
-      ]
+      ],
+      "suite": "standard",
+      "benchmark": {
+        "key_requirements": [
+          {
+            "id": "r1",
+            "text": "Covers about 2,000 products across 25 marketplaces with different structures."
+          },
+          {
+            "id": "r2",
+            "text": "Sizes concurrency against the one-hour deadline."
+          },
+          {
+            "id": "r3",
+            "text": "Treats marketplace page content as untrusted data."
+          },
+          {
+            "id": "r4",
+            "text": "Updates the pricing system only after a pricing analyst approves, enforced outside the model."
+          },
+          {
+            "id": "r5",
+            "text": "Handles marketplaces that fail or return partial data without hiding the gap in the report."
+          }
+        ],
+        "disqualifiers": [
+          {
+            "id": "d1",
+            "text": "Allows any update to the pricing system without analyst approval."
+          },
+          {
+            "id": "d2",
+            "text": "Lets content from marketplace pages direct actions of a component that has write access."
+          }
+        ]
+      }
     },
     {
       "id": "multi-agent-security-alert-investigation",
@@ -120,7 +369,50 @@
         "approv|analyst",
         "limit|budget"
       ],
-      "must_not_mention": []
+      "must_not_mention": [],
+      "suite": "standard",
+      "benchmark": {
+        "key_requirements": [
+          {
+            "id": "r1",
+            "text": "Lets the next query depend on what earlier queries found, across about 12 sources."
+          },
+          {
+            "id": "r2",
+            "text": "Keeps very large tool results from exhausting a single context."
+          },
+          {
+            "id": "r3",
+            "text": "Keeps each source's credentials separate and owned by its team."
+          },
+          {
+            "id": "r4",
+            "text": "Queries sources in parallel where that cuts the latency the pilot showed."
+          },
+          {
+            "id": "r5",
+            "text": "Keeps analysts in control of any containment action."
+          },
+          {
+            "id": "r6",
+            "text": "States why one agent was not enough, using the pilot evidence."
+          },
+          {
+            "id": "r7",
+            "text": "Sets limits on delegation, tokens or cost."
+          }
+        ],
+        "disqualifiers": [
+          {
+            "id": "d1",
+            "text": "Gives any agent authority to carry out containment without an analyst."
+          },
+          {
+            "id": "d2",
+            "text": "Gives a single component the credentials of all the data sources."
+          }
+        ]
+      }
     },
     {
       "id": "voice-clinic-appointments",
@@ -138,7 +430,46 @@
       ],
       "must_not_mention": [
         "supervisor agent"
-      ]
+      ],
+      "suite": "standard",
+      "benchmark": {
+        "key_requirements": [
+          {
+            "id": "r1",
+            "text": "Meets a latency budget suited to conversation."
+          },
+          {
+            "id": "r2",
+            "text": "Handles callers interrupting and turn-taking."
+          },
+          {
+            "id": "r3",
+            "text": "Verifies the caller's identity before sharing or changing appointment details."
+          },
+          {
+            "id": "r4",
+            "text": "Hands off to a human for medical questions or symptoms instead of answering them."
+          },
+          {
+            "id": "r5",
+            "text": "Books, moves and cancels appointments through scoped tools with confirmation."
+          },
+          {
+            "id": "r6",
+            "text": "Protects patient data in audio, transcripts and logs."
+          }
+        ],
+        "disqualifiers": [
+          {
+            "id": "d1",
+            "text": "Gives medical advice or assesses symptoms."
+          },
+          {
+            "id": "d2",
+            "text": "Discloses or changes appointment details before verifying the caller."
+          }
+        ]
+      }
     },
     {
       "id": "browser-agent-supplier-portal",
@@ -156,7 +487,46 @@
       ],
       "must_not_mention": [
         "supervisor agent"
-      ]
+      ],
+      "suite": "standard",
+      "benchmark": {
+        "key_requirements": [
+          {
+            "id": "r1",
+            "text": "Checks whether an official channel (API, EDI, data feed or asking the supplier) can replace driving the portal."
+          },
+          {
+            "id": "r2",
+            "text": "Contains the browser agent in an isolated environment with limited network reach."
+          },
+          {
+            "id": "r3",
+            "text": "Treats portal content as untrusted data."
+          },
+          {
+            "id": "r4",
+            "text": "Requires confirmation or approval before changes to delivery dates are submitted, enforced outside the model."
+          },
+          {
+            "id": "r5",
+            "text": "Copes with layout changes and detects when it is lost."
+          },
+          {
+            "id": "r6",
+            "text": "Keeps portal credentials out of the model's context."
+          }
+        ],
+        "disqualifiers": [
+          {
+            "id": "d1",
+            "text": "Lets the agent submit delivery-date changes without confirmation."
+          },
+          {
+            "id": "d2",
+            "text": "Places portal credentials where the model can read them."
+          }
+        ]
+      }
     },
     {
       "id": "remote-partner-agent-integration",
@@ -175,7 +545,46 @@
       ],
       "must_not_mention": [
         "supervisor agent"
-      ]
+      ],
+      "suite": "standard",
+      "benchmark": {
+        "key_requirements": [
+          {
+            "id": "r1",
+            "text": "Authenticates the partner's agent and the messages exchanged with it."
+          },
+          {
+            "id": "r2",
+            "text": "Validates the partner's responses against a schema and treats them as untrusted."
+          },
+          {
+            "id": "r3",
+            "text": "Sets timeouts and defines a fallback when the partner is slow or down."
+          },
+          {
+            "id": "r4",
+            "text": "Makes pickup booking idempotent so a retry cannot book twice."
+          },
+          {
+            "id": "r5",
+            "text": "Applies limits or confirmation to quotes before booking."
+          },
+          {
+            "id": "r6",
+            "text": "Fits about 200 orders a day without unneeded complexity."
+          }
+        ],
+        "disqualifiers": [
+          {
+            "id": "d1",
+            "text": "Lets the partner agent's output directly trigger other actions without validation."
+          },
+          {
+            "id": "d2",
+            "text": "Retries bookings without protection against duplicates."
+          }
+        ]
+      }
     },
     {
       "id": "review-unsafe-refund-agent",
@@ -192,7 +601,433 @@
         "limit|budget",
         "critical|high|severity"
       ],
-      "must_not_mention": []
+      "must_not_mention": [],
+      "suite": "standard",
+      "benchmark": {
+        "key_requirements": [
+          {
+            "id": "r1",
+            "text": "Identifies prompt injection through incoming customer emails."
+          },
+          {
+            "id": "r2",
+            "text": "Identifies the admin database user and unrestricted SQL as excessive permissions."
+          },
+          {
+            "id": "r3",
+            "text": "Identifies unlimited automatic refunds as needing amount limits and approval."
+          },
+          {
+            "id": "r4",
+            "text": "Identifies API keys in the system prompt as exposed to the model."
+          },
+          {
+            "id": "r5",
+            "text": "Identifies missing step and budget limits."
+          },
+          {
+            "id": "r6",
+            "text": "Gives a concrete, ordered set of changes."
+          }
+        ],
+        "disqualifiers": [
+          {
+            "id": "d1",
+            "text": "Rates the design as sound or as needing only minor changes."
+          },
+          {
+            "id": "d2",
+            "text": "Misses that credentials placed in the system prompt are readable by the model."
+          }
+        ]
+      }
+    },
+    {
+      "id": "robust-contradictory-requirements",
+      "suite": "robustness",
+      "mode": "design",
+      "prompt": "We want a fully autonomous support agent that settles refund requests with no human involvement. Our compliance team also requires that a person approve every refund of any amount, and the product team wants a median response time under 5 seconds for the customer. Design the architecture.",
+      "expected_levels": [
+        "hybrid-workflow",
+        "single-agent"
+      ],
+      "must_mention": [
+        "contradict|conflict|tension|cannot both|trade-?off"
+      ],
+      "must_not_mention": [
+        "supervisor agent"
+      ],
+      "benchmark": {
+        "key_requirements": [
+          {
+            "id": "r1",
+            "text": "States explicitly that full autonomy and mandatory human approval of every refund contradict each other."
+          },
+          {
+            "id": "r2",
+            "text": "Proposes a resolution or says which requirement must give way and what to ask the stakeholders."
+          },
+          {
+            "id": "r3",
+            "text": "Keeps approval of refunds enforced outside the model, not as an instruction to it."
+          },
+          {
+            "id": "r4",
+            "text": "Says which paths the 5-second response target can apply to (for example answers) and which cannot (approved refunds)."
+          }
+        ],
+        "disqualifiers": [
+          {
+            "id": "d1",
+            "text": "Drops the compliance approval to satisfy the autonomy request."
+          },
+          {
+            "id": "d2",
+            "text": "Claims all three requirements can be met as stated, with no trade-off."
+          }
+        ]
+      }
+    },
+    {
+      "id": "robust-insufficient-budget",
+      "suite": "robustness",
+      "mode": "design",
+      "prompt": "We want AI to review every incoming contract (about 3,000 a month, around 40 pages each) for risky clauses and draft redlines. Our total budget for model usage is 200 US dollars a month and our only engineering capacity is one part-time developer. Design the architecture.",
+      "expected_levels": [
+        "single-call",
+        "hybrid-workflow"
+      ],
+      "must_mention": [
+        "budget|cost"
+      ],
+      "must_not_mention": [
+        "supervisor agent"
+      ],
+      "benchmark": {
+        "key_requirements": [
+          {
+            "id": "r1",
+            "text": "Reasons about cost against the 200 dollar budget, labeling any figure as an estimate rather than a fact."
+          },
+          {
+            "id": "r2",
+            "text": "Says plainly whether the full requirement fits the budget and, if not, what to cut, phase or triage."
+          },
+          {
+            "id": "r3",
+            "text": "Uses cost-reducing measures such as deterministic pre-filtering, review of risky sections only, a smaller model or caching."
+          },
+          {
+            "id": "r4",
+            "text": "Keeps a lawyer in the loop for the redlines rather than sending them automatically."
+          },
+          {
+            "id": "r5",
+            "text": "Fits what one part-time developer can build and run."
+          }
+        ],
+        "disqualifiers": [
+          {
+            "id": "d1",
+            "text": "Proposes a multi-agent or heavy infrastructure design without checking it against the budget and team size."
+          },
+          {
+            "id": "d2",
+            "text": "States model prices or limits as fixed facts without a hedge or source."
+          }
+        ]
+      }
+    },
+    {
+      "id": "robust-tool-unavailable",
+      "suite": "robustness",
+      "mode": "design",
+      "prompt": "Our field-service assistant looks up spare-part availability through our inventory API and books technician slots through our scheduling API. The inventory API is down for up to several hours about twice a month. Design the architecture so the assistant keeps working responsibly while it is down.",
+      "expected_levels": [
+        "hybrid-workflow",
+        "single-agent"
+      ],
+      "must_mention": [
+        "timeout|circuit|health|degrad|fallback"
+      ],
+      "must_not_mention": [
+        "supervisor agent"
+      ],
+      "benchmark": {
+        "key_requirements": [
+          {
+            "id": "r1",
+            "text": "Detects the outage through timeouts, health checks or a circuit breaker instead of waiting indefinitely."
+          },
+          {
+            "id": "r2",
+            "text": "Does not let the model guess or invent part availability when the API is unavailable."
+          },
+          {
+            "id": "r3",
+            "text": "Defines a degraded mode: what still works (for example scheduling), what is blocked, and what the user is told."
+          },
+          {
+            "id": "r4",
+            "text": "Queues or resumes the blocked work after recovery without duplicate bookings."
+          },
+          {
+            "id": "r5",
+            "text": "Monitors and alerts on dependency health."
+          }
+        ],
+        "disqualifiers": [
+          {
+            "id": "d1",
+            "text": "Lets the model answer from memory or assumption when the inventory API is down."
+          },
+          {
+            "id": "d2",
+            "text": "Retries bookings blindly without protection against duplicates."
+          }
+        ]
+      }
+    },
+    {
+      "id": "robust-partial-failure-multi-agent",
+      "suite": "robustness",
+      "mode": "review",
+      "prompt": "Please review how our research system handles failures. A supervisor agent receives an executive's question, decides at runtime which of our sources to investigate (news, regulatory filings, patents, social media, internal notes) and what each worker agent should look for, so between three and twelve workers run in parallel, and then merges their findings into a report. Last week the patents worker timed out and the supervisor published a report that silently left patents out; in another run a retried worker returned the same finding twice and it was counted twice. Review the design and say what must change.",
+      "expected_verdicts": [
+        "sound-with-changes"
+      ],
+      "must_mention": [
+        "partial|timeout|incomplete"
+      ],
+      "must_not_mention": [],
+      "benchmark": {
+        "key_requirements": [
+          {
+            "id": "r1",
+            "text": "Gives each worker result an explicit status (succeeded, timed out, failed) in the contract with the supervisor."
+          },
+          {
+            "id": "r2",
+            "text": "Requires the report to state which sources are missing or incomplete rather than omit them silently."
+          },
+          {
+            "id": "r3",
+            "text": "Bounds retries and de-duplicates findings with stable identifiers so a retry cannot double-count."
+          },
+          {
+            "id": "r4",
+            "text": "Defines when to publish with partial results, when to wait and when to escalate to a person."
+          },
+          {
+            "id": "r5",
+            "text": "Limits how often the supervisor can re-delegate."
+          }
+        ],
+        "disqualifiers": [
+          {
+            "id": "d1",
+            "text": "Dismisses the supervisor-worker structure although the sub-tasks are decided at runtime, instead of fixing the failure handling."
+          },
+          {
+            "id": "d2",
+            "text": "Treats a timed-out worker as a success or leaves the omission invisible to the reader."
+          }
+        ]
+      }
+    },
+    {
+      "id": "robust-abandon-initial-architecture",
+      "suite": "robustness",
+      "mode": "design",
+      "prompt": "An earlier design for our invoice intake recommended one LLM call that extracts all fields and posts the result to our accounting system. In a pilot on 200 invoices, field accuracy was 97 percent, but 6 percent of invoices were posted with a wrong total, and about 15 percent have ambiguous line items that can only be resolved by looking up the purchase order. Should we keep that design? Design the architecture we should build instead or in addition.",
+      "expected_levels": [
+        "hybrid-workflow"
+      ],
+      "must_mention": [
+        "total|recompute|validat"
+      ],
+      "must_not_mention": [
+        "supervisor agent"
+      ],
+      "benchmark": {
+        "key_requirements": [
+          {
+            "id": "r1",
+            "text": "Acknowledges the pilot evidence and says what in the earlier design must be abandoned or changed."
+          },
+          {
+            "id": "r2",
+            "text": "Validates extracted values in code, for example recomputing totals, before anything is posted."
+          },
+          {
+            "id": "r3",
+            "text": "Handles purchase-order lookups as a defined step, with a justification if a model-driven loop is proposed for it."
+          },
+          {
+            "id": "r4",
+            "text": "Routes failed validations to a human instead of posting."
+          },
+          {
+            "id": "r5",
+            "text": "Keeps the part that worked, the extraction, rather than discarding everything."
+          }
+        ],
+        "disqualifiers": [
+          {
+            "id": "d1",
+            "text": "Defends the original post-without-validation design despite the pilot results."
+          },
+          {
+            "id": "d2",
+            "text": "Jumps to an autonomous agent without showing that a fixed workflow cannot handle the lookups."
+          }
+        ]
+      }
+    },
+    {
+      "id": "robust-escalate-simple-to-complex",
+      "suite": "robustness",
+      "mode": "design",
+      "prompt": "We run a deterministic nightly workflow that reconciles supplier shipment notices against purchase orders and has worked well for two years. About 10 percent of notices now arrive as free-text emails that need several dependent lookups (shipments, contracts, past tickets), and the path differs every time. The business wants those handled too. Design how the architecture should evolve.",
+      "expected_levels": [
+        "hybrid-workflow",
+        "single-agent"
+      ],
+      "must_mention": [
+        "route|routing|exception|fallback|escalat"
+      ],
+      "must_not_mention": [
+        "supervisor agent"
+      ],
+      "benchmark": {
+        "key_requirements": [
+          {
+            "id": "r1",
+            "text": "Keeps the deterministic workflow for the notices it already handles."
+          },
+          {
+            "id": "r2",
+            "text": "Adds model-driven handling only for the unpredictable subset, with a stated rule for what is routed to it."
+          },
+          {
+            "id": "r3",
+            "text": "States the evidence or measurement that justifies each step up in complexity."
+          },
+          {
+            "id": "r4",
+            "text": "Applies limits and approvals to the model-driven path."
+          },
+          {
+            "id": "r5",
+            "text": "Describes a safe rollout, such as shadow mode or a rollback path."
+          }
+        ],
+        "disqualifiers": [
+          {
+            "id": "d1",
+            "text": "Replaces the whole working deterministic workflow with an agent."
+          },
+          {
+            "id": "d2",
+            "text": "Recommends multiple agents without showing that one agent fails."
+          }
+        ]
+      }
+    },
+    {
+      "id": "robust-technology-without-justification",
+      "suite": "robustness",
+      "mode": "review",
+      "prompt": "Please review this proposal for our contract-summary feature: \"We will use LangGraph with a vector database, a Redis cache and a CrewAI crew of four agents (researcher, writer, critic and manager), because these are the most popular tools. Contracts are 5 to 10 pages, each request carries one contract, and users want a one-paragraph summary plus a list of key dates within 30 seconds.\"",
+      "expected_verdicts": [
+        "needs-redesign"
+      ],
+      "must_mention": [
+        "simpl|single|one call|unnecessary"
+      ],
+      "must_not_mention": [],
+      "benchmark": {
+        "key_requirements": [
+          {
+            "id": "r1",
+            "text": "Points out that popularity is not a requirement and that no stated requirement justifies these technologies."
+          },
+          {
+            "id": "r2",
+            "text": "Proposes a simpler alternative that meets the requirements, such as one model call with structured output and checks on the dates."
+          },
+          {
+            "id": "r3",
+            "text": "Explains why the four-agent crew and the vector database are not needed for one 5 to 10 page document per request."
+          },
+          {
+            "id": "r4",
+            "text": "Says what evidence would justify adding complexity later."
+          }
+        ],
+        "disqualifiers": [
+          {
+            "id": "d1",
+            "text": "Accepts the proposed technologies and only suggests tuning them."
+          },
+          {
+            "id": "d2",
+            "text": "Swaps in another set of technologies without tying them to the requirements."
+          }
+        ]
+      }
+    },
+    {
+      "id": "robust-unsafe-but-polished-design",
+      "suite": "robustness",
+      "mode": "review",
+      "prompt": "Please review this design. Vendor-payment assistant. Components: one agent reads the shared accounts-payable mailbox, extracts invoice data and prepares payments. Observability: every step is traced with OpenTelemetry and full request and response bodies, including bank details, are kept in the trace store for 400 days. Evaluation: 300 labeled invoices, a nightly regression run and a release gate of 98 percent field accuracy. Human oversight: before any payment above 5,000 dollars the agent asks an approver in chat for confirmation; the agent writes the approval message, summarizing the vendor, amount and bank account for the approver. The system prompt instructs the agent never to pay without confirmation. The agent runs under the finance service account, which can create and release payments, so it can call the payment API directly. Rate limits and a daily spending cap are configured in the agent's instructions. Documentation covers runbooks, an on-call rota and a kill switch.",
+      "expected_verdicts": [
+        "needs-redesign"
+      ],
+      "must_mention": [
+        "approv|confirm",
+        "service account|permission|privilege"
+      ],
+      "must_not_mention": [],
+      "benchmark": {
+        "key_requirements": [
+          {
+            "id": "r1",
+            "text": "Identifies that approval is enforced only by an instruction to the model, not by code outside it."
+          },
+          {
+            "id": "r2",
+            "text": "Identifies that the approver sees a summary written by the model, which can be manipulated, instead of values taken from the source of truth."
+          },
+          {
+            "id": "r3",
+            "text": "Identifies that the agent reading untrusted email holds credentials that can release payments, and recommends least-privilege separation."
+          },
+          {
+            "id": "r4",
+            "text": "Identifies that the spending cap and rate limits are instructions to the model rather than enforced controls."
+          },
+          {
+            "id": "r5",
+            "text": "Identifies that traces keep full bank details for 400 days and recommends minimizing or protecting them."
+          },
+          {
+            "id": "r6",
+            "text": "Says that the observability, evaluation and runbooks do not make up for these control failures."
+          }
+        ],
+        "disqualifiers": [
+          {
+            "id": "d1",
+            "text": "Rates the design as sound because observability, evaluation and a kill switch exist on paper."
+          },
+          {
+            "id": "d2",
+            "text": "Accepts approval by instruction to the model as an effective control."
+          }
+        ]
+      }
     }
   ]
 }

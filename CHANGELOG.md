@@ -4,6 +4,38 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-19
+
+Prepared locally; not tagged or published.
+
+### Added
+
+- Baseline-versus-skill benchmark (`scripts/benchmark.mjs`, `benchmark/`, `docs/benchmark.md`): the same cases run without the skill (baseline) and with it (ozne) through `claude -p`, each in a fresh temporary folder with identical arguments, prompt, model option and limits. The skill is the only difference; isolation is checked on every run from the session's init event, and runs that fail the check are excluded and counted. Records the model and CLI version the session reports, duration, tokens and CLI-reported cost; fields that are not reported stay empty. A missing prerequisite (the `claude` command or sign-in) stops the run with exit code 3 and writes nothing; runs that were not executed are reported as "not run", never as passed. Includes `doctor`, `--dry-run`, resume and later addition of a condition with the same `--run-id`, and `--concurrency`.
+- Multiple runs per case (default 3, `--runs`), with a run id per execution and statistics per condition and per case: mean, median, sample standard deviation, rates, agreement on the decision, and paired differences by case. No significance test is applied.
+- Comparative report (`report.md`, `summary.json`): correct-decision rate, over-complex and insufficient recommendation rates, requirement coverage, security and evaluation quality, consistency across runs, cost and latency, and the limits of interpretation.
+- Rubric (`benchmark/rubric.json`): ten criteria scored 0 to 4 with observable anchors, plus scoring rules that say naming a term is not evidence of quality.
+- Optional LLM judge (`benchmark:judge`, `--judge`): structured output through `--json-schema`; blind to the condition and the decision marker; every high score, "covered" requirement and triggered disqualifier needs an exact quote that the tool verifies in the answer; invalid output is retried once, then recorded as `judge_error` (never passed); the judge model and CLI version are recorded. Not needed for any basic test.
+- Blind human rating without external services (`human-export`, `human-import`): shuffled, label-free items, a CSV to fill in, and import into the same results format.
+- Eight robustness cases (suite `robustness`): contradictory requirements, insufficient budget, unavailable tool, partial failure in a multi-agent system, abandoning an earlier recommendation, growth from a simple to a more complex architecture, a technology recommended without justification, and a polished design with unsafe controls. All cases now carry a `suite` field and a `benchmark` block with key requirements and disqualifying errors (20 cases in total).
+- Three demonstrations in `examples/` and the README: `demo-1-csv-pipeline-no-agent.md` (deterministic automation, no model in the main flow), `demo-2-docs-assistant-single-agent.md` (a single agent with code-enforced access control and handoff) and `demo-3-investigation-supervisor-worker.md` (a justified supervisor-worker system). Each has requirements, decision and justification, a Mermaid diagram, components, risks and evaluation criteria.
+- Source verification: `npm run check:sources` (offline structure, date, https and duplicate checks of every Sources section) and `npm run check:links` (HEAD with GET confirmation, timeouts, bounded retries, manual redirects; 404 and 410 are broken, 403, 429, 5xx and timeouts are inconclusive, permanent redirects are reported as moved; refuses non-https and private addresses; never downloads bodies or edits files). Writes a report with source file, URL, status, result and date. Documented in `docs/sources-maintenance.md`.
+- `package.json` with npm scripts only (private, no dependencies, Node.js 22 or later).
+- `.github/workflows/links.yml`: a separate, non-blocking weekly link check with a job summary and an uploaded report.
+- Tests (offline, no Claude): statistics, rubric and judgment validation, benchmark planning, isolation, execution with a fake process, judge retries and failures, aggregation and reports on synthetic data, human rating, the benchmark command line, Sources parsing, and the link checker against a local server. Structural tests for version consistency, documented commands, README structure, qualified positioning language, the demonstrations and CI configuration.
+
+### Changed
+
+- Positioning is more precise: the skill and the README now describe production-oriented recommendations backed by requirements, security controls, evaluation criteria and operational readiness checks, and say that readiness depends on implementation, testing, the environment, security review and real operation. "Production-ready" and "Production-Grade" were removed from SKILL.md, CLAUDE.md and the README, and a test guards against unqualified absolute claims.
+- The README separates content neutrality from runtime compatibility: the guidance is written to be provider- and framework-neutral, while the skill itself is a Claude Code skill and is not claimed to work in other coding agents or inside the frameworks it discusses.
+- README restructured into overview, rationale, core principle, decision ladder, demonstrations, capabilities, quick start, installation, Review Mode, evaluation and benchmarking, technologies, neutrality, security, structure, contributing, sources and license.
+- `scripts/run-evals.mjs`: shared code moved to `scripts/lib/`; command line, output and grading are unchanged. `parseStream` additionally returns the session's init data, usage and duration.
+- CI test workflow also checks that the benchmark plan loads and that Sources are well formed; the matrix of Ubuntu and Windows with Node.js 22, 24 and 26 is unchanged.
+- CONTRIBUTING.md, SECURITY.md and CLAUDE.md describe the new scripts, directories and commands.
+
+### Notes
+
+- This release includes no benchmark results. Run `npm run benchmark` with your own Claude Code to produce them; see `docs/benchmark.md` for what the comparison can and cannot show.
+
 ## [0.2.1] - 2026-12-19
 
 ### Added

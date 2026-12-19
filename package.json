@@ -1,0 +1,32 @@
+{
+  "name": "ozne-agents-ai",
+  "version": "0.3.0",
+  "description": "AI Agents Architect: a Claude Code skill for designing, reviewing and evaluating AI agent architectures, with a reproducible benchmark and source checks.",
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/EnzoSaretti/ozne-agents-ai.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "install:skill": "node scripts/install.mjs",
+    "install:check": "node scripts/install.mjs --check",
+    "eval": "node scripts/run-evals.mjs",
+    "eval:dry-run": "node scripts/run-evals.mjs --dry-run",
+    "benchmark": "node scripts/benchmark.mjs run",
+    "benchmark:baseline": "node scripts/benchmark.mjs run --condition baseline",
+    "benchmark:ozne": "node scripts/benchmark.mjs run --condition ozne",
+    "benchmark:judge": "node scripts/benchmark.mjs judge",
+    "benchmark:report": "node scripts/benchmark.mjs report",
+    "benchmark:dry-run": "node scripts/benchmark.mjs run --dry-run",
+    "benchmark:doctor": "node scripts/benchmark.mjs doctor",
+    "benchmark:human:export": "node scripts/benchmark.mjs human-export",
+    "benchmark:human:import": "node scripts/benchmark.mjs human-import",
+    "check:sources": "node scripts/check-sources.mjs",
+    "check:links": "node scripts/check-links.mjs"
+  }
+}
