@@ -87,8 +87,8 @@ Retrieved documents and stored memories are untrusted input: they can contain in
 
 Last verified: December 2026.
 
-- [Anthropic, Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents): context as a limited resource, just-in-time retrieval, compaction and note-taking.
+- [Anthropic, Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents): context as a limited resource, just-in-time retrieval, compaction and note-taking.
 - [Liu et al., Lost in the Middle (arXiv:2307.03172)](https://arxiv.org/abs/2307.03172): accuracy depends on where relevant information sits in long contexts.
 - [Shi et al., Large Language Models Can Be Easily Distracted by Irrelevant Context (arXiv:2302.00093)](https://arxiv.org/abs/2302.00093): irrelevant information lowers accuracy.
-- [Anthropic, Contextual Retrieval](https://www.anthropic.com/engineering/contextual-retrieval): hybrid lexical and embedding retrieval with re-ranking, evaluated on one provider's data.
+- [Anthropic, Contextual Retrieval](https://www.anthropic.com/research/contextual-retrieval): hybrid lexical and embedding retrieval with re-ranking, evaluated on one provider's data.
 - [Anthropic, Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching): caching matches identical prompt prefixes, so stable content goes first.

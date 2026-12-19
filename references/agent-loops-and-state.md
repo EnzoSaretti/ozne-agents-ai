@@ -120,4 +120,4 @@ Last verified: December 2026.
 - [Shinn et al., Reflexion (arXiv:2303.11366)](https://arxiv.org/abs/2303.11366) and [Madaan et al., Self-Refine (arXiv:2303.17651)](https://arxiv.org/abs/2303.17651): reflection and self-critique loops.
 - [Huang et al., Large Language Models Cannot Self-Correct Reasoning Yet (arXiv:2310.01798)](https://arxiv.org/abs/2310.01798): limits of self-correction without external feedback.
 - [Panickssery et al., LLM Evaluators Recognize and Favor Their Own Generations (arXiv:2404.13076)](https://arxiv.org/abs/2404.13076): self-preference bias.
-- [Anthropic, Building effective agents](https://www.anthropic.com/engineering/building-effective-agents): routing and the difference between workflows and agents.
+- [Anthropic, Building effective agents](https://www.anthropic.com/research/building-effective-agents): routing and the difference between workflows and agents.

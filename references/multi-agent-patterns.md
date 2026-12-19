@@ -96,6 +96,6 @@ Set and enforce, in code rather than in prompts:
 
 Last verified: December 2026.
 
-- [Anthropic, How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system): lead agent and subagents in production; vague delegation causing duplicated work; agents over-searching; token cost.
-- [Anthropic, Building effective agents](https://www.anthropic.com/engineering/building-effective-agents): orchestrator-workers and prompt chaining definitions.
+- [Anthropic, How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system): lead agent and subagents in production; vague delegation causing duplicated work; agents over-searching; token cost.
+- [Anthropic, Building effective agents](https://www.anthropic.com/research/building-effective-agents): orchestrator-workers and prompt chaining definitions.
 - [Cemri et al., Why Do Multi-Agent LLM Systems Fail? (arXiv:2503.13657)](https://arxiv.org/abs/2503.13657): failure modes grouped into system design issues, inter-agent misalignment and task verification.
