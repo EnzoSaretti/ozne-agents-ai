@@ -31,7 +31,7 @@ For anything larger than a small fix, open an issue first to agree on the approa
 You need Git and Node.js (CI runs Node.js 22, 24 and 26). There are no dependencies to install.
 
 ```bash
-git clone <repository-url> ozne-agents-ai
+git clone https://github.com/EnzoSaretti/ozne-agents-ai.git ozne-agents-ai
 cd ozne-agents-ai
 node --test                       # all tests, never calls Claude
 node scripts/install.mjs          # install your working copy into ~/.claude/skills/ozne-agents-ai

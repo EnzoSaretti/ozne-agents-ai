@@ -49,14 +49,12 @@ Claude Code looks for skills in:
 - Personal (all projects): `~/.claude/skills/ozne-agents-ai/`
 - Project (one repository): `.claude/skills/ozne-agents-ai/`
 
-Replace `<repository-url>` below with this repository's URL.
-
 ### With the install script (recommended)
 
 Requires Node.js and works on macOS, Linux and Windows:
 
 ```bash
-git clone <repository-url> ozne-agents-ai-src
+git clone https://github.com/EnzoSaretti/ozne-agents-ai.git ozne-agents-ai-src
 cd ozne-agents-ai-src
 node scripts/install.mjs
 ```
@@ -77,7 +75,7 @@ To update, run `git pull` and the script again, then start a new Claude Code ses
 **macOS / Linux**
 
 ```bash
-git clone <repository-url> ozne-agents-ai-src
+git clone https://github.com/EnzoSaretti/ozne-agents-ai.git ozne-agents-ai-src
 mkdir -p ~/.claude/skills/ozne-agents-ai
 cp -r ozne-agents-ai-src/{SKILL.md,LICENSE,references,templates,examples} ~/.claude/skills/ozne-agents-ai/
 ```
@@ -85,7 +83,7 @@ cp -r ozne-agents-ai-src/{SKILL.md,LICENSE,references,templates,examples} ~/.cla
 **Windows (PowerShell)**
 
 ```powershell
-git clone <repository-url> ozne-agents-ai-src
+git clone https://github.com/EnzoSaretti/ozne-agents-ai.git ozne-agents-ai-src
 $dest = "$HOME\.claude\skills\ozne-agents-ai"
 New-Item -ItemType Directory -Force $dest | Out-Null
 Copy-Item -Recurse -Force ozne-agents-ai-src\SKILL.md, ozne-agents-ai-src\LICENSE, ozne-agents-ai-src\references, ozne-agents-ai-src\templates, ozne-agents-ai-src\examples $dest

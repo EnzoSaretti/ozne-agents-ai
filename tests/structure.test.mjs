@@ -272,3 +272,9 @@ test('CHANGELOG has an Unreleased section and a dated semantic version, matched 
   const latest = releases[0][1];
   assert.match(read('README.md'), new RegExp(`current release is ${latest.replace(/\./g, '\\.')}\\b`), `README should name the current release ${latest}`);
 });
+
+test('documentation has no unresolved placeholders', () => {
+  const offenders = ['README.md', 'CONTRIBUTING.md', 'SECURITY.md', 'CODE_OF_CONDUCT.md']
+    .filter((f) => /<repository-url>/.test(read(f)));
+  assert.deepEqual(offenders, [], `replace <repository-url> in:\n${offenders.join('\n')}`);
+});
