@@ -4,6 +4,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-19
+
 ### Added
 
 - Eval `remote-partner-agent-integration`, covering `references/agent-interoperability.md`.
@@ -12,6 +14,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 - MCP citations in `security.md` and `tools-and-integrations.md` now point to specification version 2026-07-28 (their claims were rechecked against it), and `tools-and-integrations.md` notes that Dynamic Client Registration is deprecated in favor of client ID metadata documents.
 - Eval `browser-agent-supplier-portal` accepts "hidden instructions" wording.
+- README: Quick Start section and the new topics in "What It Covers".
 
 ## [0.2.0] - 2026-12-19
 

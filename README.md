@@ -6,6 +6,18 @@ AI Agents Architect turns business requirements and technical problems into arch
 
 The skill's identifier is `ozne-agents-ai`; its product title is AI Agents Architect.
 
+## Quick Start
+
+Requires [Claude Code](https://claude.com/claude-code) and Node.js.
+
+```bash
+git clone https://github.com/EnzoSaretti/ozne-agents-ai.git
+cd ozne-agents-ai
+node scripts/install.mjs
+```
+
+Start a new Claude Code session and ask, for example: *"Design an agent architecture for triaging our support tickets."* Claude loads the skill on its own when the request matches. See [Installation](#installation) for other options and [examples/](examples/) for worked answers.
+
 ## What It Covers
 
 - Choosing between deterministic automation, hybrid workflows, single agents and multi-agent systems.
@@ -15,6 +27,7 @@ The skill's identifier is `ozne-agents-ai`; its product title is AI Agents Archi
 - Tool design and integrations with APIs, databases, MCP servers and knowledge sources.
 - Security: prompt injection, tool authorization, least privilege, credentials and human oversight.
 - Evaluation, benchmarking and cost and latency optimization.
+- Agent protocols (MCP, A2A), browser and computer-use agents, and voice agents.
 - Deployment topologies (serverless, workers, durable workflows, streaming) and production readiness.
 - Review Mode: structured audits of existing agent architectures.
 
@@ -144,7 +157,7 @@ Do not report vulnerabilities in public issues. See [SECURITY.md](SECURITY.md) f
 
 ## Versioning
 
-Releases follow [Semantic Versioning](https://semver.org/); see [CHANGELOG.md](CHANGELOG.md). The current release is 0.2.0.
+Releases follow [Semantic Versioning](https://semver.org/); see [CHANGELOG.md](CHANGELOG.md). The current release is 0.2.1.
 
 ## License
 
