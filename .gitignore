@@ -1,0 +1,22 @@
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors and IDEs
+.vscode/
+.idea/
+*.swp
+*~
+
+# Node.js (in case tooling is added later)
+node_modules/
+npm-debug.log*
+
+# Local Claude Code settings and scratch files
+.claude/settings.local.json
+*.local.md
+
+# Environment and secrets
+.env
+.env.*

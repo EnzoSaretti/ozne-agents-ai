@@ -1,0 +1,7 @@
+# Store text with LF line endings in the repository on every platform.
+* text=auto eol=lf
+
+*.md text eol=lf
+*.mjs text eol=lf
+*.json text eol=lf
+LICENSE text eol=lf
