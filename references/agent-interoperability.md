@@ -71,6 +71,6 @@ Last verified: December 2026.
 - [A2A Protocol specification](https://a2a-protocol.org/latest/specification/): concepts, transports, authentication, Agent Card signing and task states.
 - [A2A agent discovery](https://a2a-protocol.org/latest/topics/agent-discovery/): well-known URI, registries, direct configuration and card security.
 - [A2A and MCP](https://a2a-protocol.org/latest/topics/a2a-and-mcp/): how the two protocols relate.
-- [Model Context Protocol specification](https://modelcontextprotocol.io/specification/latest): features, consent and tool-safety principles. This reference was checked against version 2026-07-28; [tools-and-integrations.md](tools-and-integrations.md) and [security.md](security.md) cite version 2025-11-25 for the points they make, so check the current version before building.
+- [Model Context Protocol specification](https://modelcontextprotocol.io/specification/latest): features, consent and tool-safety principles. Checked against version 2026-07-28; the specification is revised periodically, so check the current version before building.
 - [MCP security best practices](https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices): confused deputy, token passthrough, SSRF and scope minimization.
 - [OWASP Top 10 for Agentic Applications 2026](https://genai.owasp.org/top-10-for-agentic-applications-2026/): insecure inter-agent communication and agentic supply chain.

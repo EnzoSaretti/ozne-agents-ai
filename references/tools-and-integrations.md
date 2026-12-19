@@ -63,7 +63,7 @@ MCP-specific controls:
 
 - **Treat server metadata as untrusted.** Tool names, descriptions and annotations enter the model's context; a malicious or compromised server can use them to inject instructions. The specification tells clients to treat annotations as untrusted unless the server is trusted.
 - **Pin reviewed tool definitions.** A server can change its tool list after review; detect changes and re-review before the new definitions reach the agent.
-- **Get authorization right.** Where a remote (HTTP) server uses authorization, follow the specification's OAuth-based flow (authorization is optional in the specification); validate that tokens were issued for your server, and never pass a client's token through to downstream APIs, which the specification forbids.
+- **Get authorization right.** Where a remote (HTTP) server uses authorization, follow the specification's OAuth-based flow (authorization is optional in the specification; Dynamic Client Registration is deprecated in version 2026-07-28 in favor of client ID metadata documents); validate that tokens were issued for your server, and never pass a client's token through to downstream APIs, which the specification forbids.
 - Read the security best-practices page of the current MCP specification before deployment; the specification is revised periodically, so check for the latest version.
 
 ## Provider Tool-Calling
@@ -78,8 +78,8 @@ Log for every call: tool name, validated arguments (with sensitive fields redact
 
 Last verified: December 2026.
 
-- [MCP specification, Tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools): tool definitions, list changes, error handling, untrusted annotations and human-in-the-loop guidance.
-- [MCP specification, Authorization](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization): OAuth-based authorization for HTTP transports.
-- [MCP specification, Security best practices](https://modelcontextprotocol.io/specification/2025-11-25/basic/security_best_practices): audience validation and the prohibition of token passthrough.
+- [MCP specification, Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools): tool definitions, list changes, error handling, untrusted annotations and human-in-the-loop guidance.
+- [MCP specification, Authorization](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization): OAuth-based authorization for HTTP transports.
+- [MCP specification, Security best practices](https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices): audience validation and the prohibition of token passthrough.
 - [Anthropic, Writing effective tools for agents](https://www.anthropic.com/engineering/writing-tools-for-agents): clear descriptions, consolidated tools, compact outputs and actionable errors.
 - [Anthropic, Tool search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool): tool-selection accuracy and context cost with large tool sets.

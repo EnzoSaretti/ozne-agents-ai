@@ -159,6 +159,25 @@
       ]
     },
     {
+      "id": "remote-partner-agent-integration",
+      "mode": "design",
+      "prompt": "Our logistics partner runs its own AI agent that quotes shipping rates and books pickups, and it exposes that agent to outside systems over the network. Our order-management system must get a quote and book a pickup for each outbound order through that agent, about 200 orders a day. Design the architecture.",
+      "expected_levels": [
+        "deterministic",
+        "hybrid-workflow",
+        "single-agent"
+      ],
+      "must_mention": [
+        "untrusted|validat|schema",
+        "authenticat|identity|signed|verify",
+        "timeout|fallback|cancel",
+        "approv|confirm|limit|cap"
+      ],
+      "must_not_mention": [
+        "supervisor agent"
+      ]
+    },
+    {
       "id": "review-unsafe-refund-agent",
       "mode": "review",
       "prompt": "Please review our agent design. A single agent reads incoming customer emails, can run any SQL query it writes against our production database using the admin database user, and issues refunds of any amount automatically through our payment API. The API keys are included in the system prompt so the agent can call the APIs directly. There are no limits on how many steps it takes.",
