@@ -4,6 +4,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-19
+
 ### Added
 
 - A dated "Sources" section at the end of every reference, citing papers, specifications and official documentation for its factual claims (39 sources, last verified December 2026). A test enforces the section, and CONTRIBUTING.md documents the format.
