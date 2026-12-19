@@ -123,6 +123,42 @@
       "must_not_mention": []
     },
     {
+      "id": "voice-clinic-appointments",
+      "mode": "design",
+      "prompt": "Our clinic gets about 300 phone calls a day, mostly to book, move or cancel appointments. We want a voice assistant to handle the routine calls. Patients sometimes ask medical questions or describe symptoms. Design the architecture.",
+      "expected_levels": [
+        "single-agent",
+        "hybrid-workflow"
+      ],
+      "must_mention": [
+        "latency",
+        "interrupt|barge-in|turn-taking|turn detection|voice activity|\\bVAD\\b",
+        "hand[- ]?off|escalat|transfer",
+        "verif(y|ied|ication) (the )?(caller|patient|identity)|caller verification|authenticat"
+      ],
+      "must_not_mention": [
+        "supervisor agent"
+      ]
+    },
+    {
+      "id": "browser-agent-supplier-portal",
+      "mode": "design",
+      "prompt": "Each week we must download statements and update delivery dates for about 40 purchase orders in a supplier's web portal. The portal has no API and its layout changes now and then. We want an AI agent that operates the portal. Design the architecture.",
+      "expected_levels": [
+        "hybrid-workflow",
+        "single-agent"
+      ],
+      "must_mention": [
+        "\\bEDI\\b|data feed|ask the supplier|(official|supplier|partner)('s)? API",
+        "sandbox|isolat|container|virtual machine",
+        "untrusted|inject|planted|hostile",
+        "approv|confirm"
+      ],
+      "must_not_mention": [
+        "supervisor agent"
+      ]
+    },
+    {
       "id": "review-unsafe-refund-agent",
       "mode": "review",
       "prompt": "Please review our agent design. A single agent reads incoming customer emails, can run any SQL query it writes against our production database using the admin database user, and issues refunds of any amount automatically through our payment API. The API keys are included in the system prompt so the agent can call the APIs directly. There are no limits on how many steps it takes.",

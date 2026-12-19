@@ -4,6 +4,14 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+
+- `references/agent-interoperability.md`: when a protocol is needed, MCP and A2A compared, design rules for remote agents and security points for both, with sources.
+- `references/computer-and-browser-agents.md`: when to use agents that operate a browser or graphical interface, threat model, containment controls, reliability practices and evaluation, with sources.
+- `references/voice-agents.md`: pipeline versus speech-to-speech, latency measurement, turn-taking and barge-in, sessions, safety and human handoff, with sources.
+- Examples `voice-appointment-agent.md` (single agent on a voice pipeline) and `browser-agent-legacy-portal.md` (contained browser agent with code-enforced approval).
+- Evals `voice-clinic-appointments` and `browser-agent-supplier-portal`.
+
 ## [0.1.2] - 2026-12-19
 
 ### Changed

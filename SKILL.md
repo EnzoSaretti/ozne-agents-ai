@@ -44,6 +44,9 @@ Load these on demand, only when the current stage needs them.
 | Metrics, test sets, benchmarking and optimization | [references/evaluation.md](references/evaluation.md) |
 | Observability, error handling, release management and cost | [references/production-readiness.md](references/production-readiness.md) |
 | Runtime topology: serverless, workers, durable workflows, queues, streaming | [references/deployment-patterns.md](references/deployment-patterns.md) |
+| Protocols between agents and systems: A2A, MCP, remote agents | [references/agent-interoperability.md](references/agent-interoperability.md) |
+| Agents that operate a browser or a graphical interface | [references/computer-and-browser-agents.md](references/computer-and-browser-agents.md) |
+| Voice and realtime conversational agents | [references/voice-agents.md](references/voice-agents.md) |
 
 Templates for deliverables:
 
@@ -60,6 +63,8 @@ Worked examples, from simplest to most complex:
 - [examples/research-report-parallel-agents.md](examples/research-report-parallel-agents.md): parallel agent runs orchestrated by code, with a supervisor-worker proposal rejected.
 - [examples/codebase-migration-orchestrated-agents.md](examples/codebase-migration-orchestrated-agents.md): durable workflow with one agent run per repository, with a hierarchy of agents rejected.
 - [examples/incident-investigation-multi-agent.md](examples/incident-investigation-multi-agent.md): justified supervisor-worker system, with runtime-decided sub-tasks and a failed single-agent baseline.
+- [examples/voice-appointment-agent.md](examples/voice-appointment-agent.md): single agent on a voice pipeline, with code-enforced identity, confirmation and handoff, and speech-to-speech rejected as the primary design.
+- [examples/browser-agent-legacy-portal.md](examples/browser-agent-legacy-portal.md): contained browser agent inside a hybrid workflow, justified by the absence of an API, with approval enforced in code.
 
 ## Architecture Workflow
 
