@@ -4,6 +4,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-19
+
 ### Added
 
 - `references/agent-interoperability.md`: when a protocol is needed, MCP and A2A compared, design rules for remote agents and security points for both, with sources.

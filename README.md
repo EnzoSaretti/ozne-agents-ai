@@ -144,7 +144,7 @@ Do not report vulnerabilities in public issues. See [SECURITY.md](SECURITY.md) f
 
 ## Versioning
 
-Releases follow [Semantic Versioning](https://semver.org/); see [CHANGELOG.md](CHANGELOG.md). The current release is 0.1.2.
+Releases follow [Semantic Versioning](https://semver.org/); see [CHANGELOG.md](CHANGELOG.md). The current release is 0.2.0.
 
 ## License
 
