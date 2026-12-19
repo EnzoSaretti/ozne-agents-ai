@@ -49,7 +49,8 @@ flowchart LR
 
 ## Security Considerations
 
-- PDFs are untrusted input; text inside them cannot change workflow behavior because the model only produces schema-validated data and calls no tools.
+- PDFs are untrusted input. Because the model calls no tools, injected text cannot trigger actions, but it can still change the extracted values, and a schema only checks their shape, not their truth.
+- Extracted values are treated as claims: totals are recomputed, PO numbers and amounts are matched against the PO, and payee and bank details always come from the vendor master record, never from the invoice. Any mismatch goes to the review queue.
 - ERP integration uses a service account limited to creating drafts.
 
 ## Evaluation Strategy

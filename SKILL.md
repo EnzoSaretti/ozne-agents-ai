@@ -57,8 +57,9 @@ Worked examples, from simplest to most complex:
 - [examples/invoice-processing-hybrid-workflow.md](examples/invoice-processing-hybrid-workflow.md): hybrid workflow where an agent is not needed.
 - [examples/policy-assistant-rag-workflow.md](examples/policy-assistant-rag-workflow.md): RAG workflow with permission-aware retrieval and no agent loop.
 - [examples/customer-support-single-agent.md](examples/customer-support-single-agent.md): single agent, with a multi-agent proposal rejected.
-- [examples/research-report-multi-agent.md](examples/research-report-multi-agent.md): justified supervisor-worker system.
-- [examples/codebase-migration-hierarchical.md](examples/codebase-migration-hierarchical.md): justified two-level hierarchy with human review gates.
+- [examples/research-report-parallel-agents.md](examples/research-report-parallel-agents.md): parallel agent runs orchestrated by code, with a supervisor-worker proposal rejected.
+- [examples/codebase-migration-orchestrated-agents.md](examples/codebase-migration-orchestrated-agents.md): durable workflow with one agent run per repository, with a hierarchy of agents rejected.
+- [examples/incident-investigation-multi-agent.md](examples/incident-investigation-multi-agent.md): justified supervisor-worker system, with runtime-decided sub-tasks and a failed single-agent baseline.
 
 ## Architecture Workflow
 
@@ -83,10 +84,10 @@ If missing information would materially change the architecture, ask for it. Oth
 Evaluate whether the solution requires:
 
 - Deterministic automation.
-- A single AI agent.
-- An agent with external tools.
-- A multi-agent architecture.
-- A hybrid deterministic and agentic workflow.
+- A single LLM call.
+- A hybrid workflow: deterministic steps with model steps, including agent runs orchestrated by code.
+- A single agent with tools.
+- A multi-agent system: agents delegate to or communicate with each other under model control.
 
 Start from the simplest option and move up only when a requirement demands it. Explain the decision and why simpler options were rejected. Use the complexity ladder in [references/architecture-selection.md](references/architecture-selection.md).
 
@@ -186,7 +187,7 @@ Every production architecture must address:
 
 - Prompt injection.
 - Unauthorized tool execution.
-- Data exposure.
+- Data exposure, including exfiltration through outbound requests.
 - Credential management.
 - Excessive permissions.
 - Input validation.

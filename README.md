@@ -18,7 +18,7 @@ The skill's identifier is `ozne-agents-ai`; its product title is AI Agents Archi
 - Deployment topologies (serverless, workers, durable workflows, streaming) and production readiness.
 - Review Mode: structured audits of existing agent architectures.
 
-It is provider- and framework-neutral: it compares options such as Anthropic Claude, OpenAI, Google Gemini, LangGraph, CrewAI, AutoGen and LlamaIndex against each project's requirements.
+It is provider- and framework-neutral: it compares options such as Anthropic Claude, OpenAI, Google Gemini, LangGraph, CrewAI, LlamaIndex, Microsoft Agent Framework and AutoGen against each project's requirements.
 
 ## Repository Structure
 
@@ -28,7 +28,10 @@ ozne-agents-ai/
 ├── references/       # Specialized knowledge, loaded on demand
 ├── templates/        # Architecture, agent, evaluation and review templates
 ├── examples/         # Worked scenarios, from a hybrid workflow to a hierarchical multi-agent system
-├── tests/            # Structural tests for the skill
+├── tests/            # Structural, installer and eval-grader tests
+├── evals/            # Behaviour eval cases (cases.json); local results are git-ignored
+├── scripts/          # install.mjs (install and sync check), run-evals.mjs (behaviour evals)
+├── .github/          # CI workflow running the tests
 ├── CLAUDE.md         # Instructions for contributors working with Claude Code
 ├── CHANGELOG.md
 └── LICENSE
@@ -47,6 +50,29 @@ Claude Code looks for skills in:
 
 Replace `<repository-url>` below with this repository's URL.
 
+### With the install script (recommended)
+
+Requires Node.js and works on macOS, Linux and Windows:
+
+```bash
+git clone <repository-url> ozne-agents-ai-src
+cd ozne-agents-ai-src
+node scripts/install.mjs
+```
+
+The script copies only the runtime files to `~/.claude/skills/ozne-agents-ai`. Options:
+
+| Option | Effect |
+|---|---|
+| `--target <dir>` | Install somewhere else, for example `.claude/skills/ozne-agents-ai` inside a project. The folder must be named `ozne-agents-ai`. |
+| `--check` | Compare the installed copy with the repository; exits with code 1 and lists differences if they drift. |
+| `--dry-run` | Show what would change without writing anything. |
+| `--prune` | Also delete installed files that no longer exist in the repository. Without it, such files are listed but kept. |
+
+To update, run `git pull` and the script again, then start a new Claude Code session.
+
+### Manually
+
 **macOS / Linux**
 
 ```bash
@@ -64,7 +90,7 @@ New-Item -ItemType Directory -Force $dest | Out-Null
 Copy-Item -Recurse -Force ozne-agents-ai-src\SKILL.md, ozne-agents-ai-src\LICENSE, ozne-agents-ai-src\references, ozne-agents-ai-src\templates, ozne-agents-ai-src\examples $dest
 ```
 
-To update, pull the repository and run the copy step again. Start a new Claude Code session afterwards so the updated skill is loaded.
+To update manually, pull the repository and run the copy step again, then start a new Claude Code session.
 
 Claude uses the skill when a request matches its description, or when you ask for it by name.
 
@@ -81,13 +107,32 @@ For new designs, the skill produces a document following [templates/architecture
 
 ## Running the Tests
 
-The tests check the skill's structure: frontmatter, name, required files, internal links, template sections and documentation consistency. They use only Node.js built-in modules (tested on Node.js 24).
+The tests check the skill's structure (frontmatter, name, required files, internal links, template sections, documentation consistency), the install script and the eval grader. They use only Node.js built-in modules and never call Claude.
 
 ```bash
 node --test
 ```
 
-Run it from the repository root; Node discovers `tests/*.test.mjs` automatically.
+Run it from the repository root; Node discovers `tests/*.test.mjs` automatically. The CI workflow in `.github/workflows/test.yml` runs the same command on Ubuntu and Windows with Node.js 22, 24 and 26.
+
+## Behaviour Evals
+
+The structural tests cannot tell whether the skill gives good advice. `evals/cases.json` holds prompts with the expected outcome: the architecture level (deterministic, single call, hybrid workflow, single agent or multi-agent) or, for reviews, the verdict, plus content that must or must not appear. The prompts never name the skill, so the evals also check that Claude picks it up.
+
+```bash
+node scripts/install.mjs                      # evals use the installed skill
+node scripts/run-evals.mjs --dry-run          # preview; calls nothing
+node scripts/run-evals.mjs                    # run all cases
+node scripts/run-evals.mjs --case rag-hr-assistant
+node scripts/run-evals.mjs --grade evals/results/<run>   # re-grade saved outputs
+```
+
+Notes:
+
+- Running the evals calls `claude -p` once per case and consumes your Claude usage.
+- Each case runs in an empty temporary folder with only the `Skill` and `Read` tools allowed; shell, file editing and web tools are disabled.
+- Your personal Claude Code settings and global `CLAUDE.md` still apply, so results can differ between machines.
+- To read the decision reliably, the prompt asks Claude to end with an `ARCHITECTURE_LEVEL:` or `REVIEW_VERDICT:` line. Pattern checks are a coarse signal; read the saved answers in `evals/results/` before drawing conclusions.
 
 ## Contributing
 
@@ -95,6 +140,7 @@ Run it from the repository root; Node discovers `tests/*.test.mjs` automatically
 - Keep `SKILL.md` focused on workflow and essential instructions; put specialized knowledge in `references/`.
 - Do not state provider prices, limits or capabilities as fixed facts; direct readers to verify current documentation.
 - Run the tests before submitting changes and record notable changes in [CHANGELOG.md](CHANGELOG.md).
+- When you change how the skill should behave, add or update a case in `evals/cases.json`.
 
 ## License
 

@@ -20,3 +20,6 @@ npm-debug.log*
 # Environment and secrets
 .env
 .env.*
+
+# Behaviour eval outputs (local runs)
+evals/results/

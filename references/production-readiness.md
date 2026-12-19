@@ -13,7 +13,7 @@ Capture a trace per run that links every step:
 - Each tool call: tool, arguments (redacted), result status, latency.
 - Each delegation between agents, with parent-child relationships.
 
-OpenTelemetry is a widely used, vendor-neutral standard for traces and metrics; many LLM observability tools can ingest or export it.
+OpenTelemetry is a widely used, vendor-neutral standard for traces and metrics; many LLM observability tools can ingest or export it. OpenTelemetry also publishes semantic conventions for generative AI (model calls, agents, tools); check their current stability status before depending on specific attribute names.
 
 ### Logging
 
@@ -50,6 +50,8 @@ Design side-effecting steps so they are idempotent or compensable, so retries ne
 - Checkpoint task state for long-running work so runs can resume.
 - Keep prompt, model and tool versions pinned per deployment so behavior can be reproduced and rolled back.
 - Maintain a fallback: a simpler workflow, a different model, or a human queue.
+- Provide kill switches: configuration flags that disable a specific tool, agent or the whole system at runtime without a deployment, plus circuit breakers that trip automatically on error-rate or cost spikes.
+- Write an incident runbook: how to stop the system, contain side effects, notify affected users and review what happened.
 
 ## Access Control
 
@@ -75,7 +77,7 @@ See [security.md](security.md).
 
 ## Cost Control
 
-- Estimate cost per task: (input tokens × input price + output tokens × output price) × average model calls per task, plus tool and infrastructure costs. Use current provider pricing.
+- Estimate cost per task as the sum over every model call in the task: input tokens × input price + cached input tokens × cached price + output tokens (including any billed reasoning tokens) × output price, plus tool and infrastructure costs. In an agent loop the context is re-sent and grows each turn, so later calls cost more than early ones; multi-agent fan-out multiplies calls. Measure from traces of realistic runs rather than multiplying an average, and use current provider pricing.
 - Set per-run and per-period budgets with hard limits.
 - Attribute cost by feature, customer or agent.
 - Apply the optimization levers in [evaluation.md](evaluation.md).
@@ -92,6 +94,7 @@ See [security.md](security.md).
 - [ ] Logs are structured and redacted.
 - [ ] Alerts defined for errors, latency, cost and tool failures.
 - [ ] Retries, limits and fallbacks implemented.
+- [ ] Kill switches and circuit breakers tested; incident runbook written.
 - [ ] Side effects are idempotent or compensable.
 - [ ] Versions pinned; rollback tested.
 - [ ] Evaluation suite gates deployment.

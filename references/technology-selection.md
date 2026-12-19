@@ -31,14 +31,17 @@ Patterns that reduce provider risk:
 
 ## Orchestration Frameworks
 
-| Option | Typical fit |
+Last reviewed: December 2026. Frameworks change quickly and most now cover several of these uses; the "known for" column is a starting point, not a limit. Check each project's current documentation and maintenance status.
+
+| Option | Known for |
 |---|---|
 | Plain code with a provider SDK | Workflows and single agents; maximum control and transparency. Often the right default. |
 | LangGraph | Stateful, graph-structured agent workflows with explicit control flow and checkpointing. |
 | CrewAI | Role-based multi-agent setups with a high-level abstraction. |
-| AutoGen | Conversational multi-agent patterns. |
 | LlamaIndex | Retrieval-heavy applications and data connectors. |
-| Provider agent SDKs | Agents built closely around one provider's tooling. |
+| Microsoft Agent Framework | Microsoft's agent framework for Python and .NET, which its maintainers present as the successor to AutoGen and Semantic Kernel. |
+| AutoGen | Conversational multi-agent patterns. Its README states it is in maintenance mode and recommends Microsoft Agent Framework for new projects; avoid it for new systems. |
+| Provider agent SDKs | Agents built closely around one provider's tooling, such as the agent SDKs offered by model providers. |
 
 Questions before adopting a framework:
 

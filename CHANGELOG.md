@@ -9,11 +9,22 @@ All notable changes to this project are documented here. The format follows [Kee
 - `SKILL.md` for AI Agents Architect (skill name `ozne-agents-ai`): identity, core principles, seven-stage architecture workflow, Review Mode, multi-agent engineering rules, security requirements and output standards.
 - `references/`: architecture selection, agent loops and state, multi-agent patterns, memory and context, tools and integrations, technology selection, security, evaluation, deployment patterns and production readiness.
 - `templates/`: architecture specification, agent specification, evaluation plan and architecture review.
-- `examples/`: hybrid invoice-processing workflow, RAG policy assistant, single-agent customer support assistant, supervisor-worker research system and hierarchical codebase migration.
+- `examples/`: hybrid invoice-processing workflow, RAG policy assistant, single-agent customer support assistant, research reports with agent runs orchestrated by code, codebase migration on a durable workflow, and a justified supervisor-worker incident investigation system.
 - `tests/`: structural tests for frontmatter, skill name, required files, internal links, template sections and consistency between `CLAUDE.md` and `SKILL.md`.
 - `README.md` with installation steps for macOS, Linux and Windows; `LICENSE` (MIT); `.gitignore`; `.gitattributes`; this changelog.
+
+- `scripts/install.mjs`: cross-platform installer with `--check` (sync verification), `--dry-run`, `--prune` and `--target`; refuses targets not named `ozne-agents-ai`.
+- `evals/cases.json` and `scripts/run-evals.mjs`: nine behaviour evals run through `claude -p`, graded on skill use, architecture level or review verdict, and required or forbidden content.
+- `tests/install.test.mjs` and `tests/evals.test.mjs`: tests for the installer and the eval grader (no calls to Claude).
+- `.github/workflows/test.yml`: CI running the tests on Ubuntu and Windows with Node.js 22, 24 and 26.
 
 ### Changed
 
 - Skill name changed from `ai-agents-architect` to `ozne-agents-ai` to match the repository and installed folder name.
 - `CLAUDE.md` now points to `SKILL.md` for the output structure instead of keeping a separate, diverging list.
+- Content fixes from an independent review:
+  - Architecture selection: the decision questions stop at the first "yes"; orchestrator-workers added; agent runs orchestrated by code are now rung 3/4, and rung 5 requires model-directed delegation; SKILL.md stage 2 lists the five rungs in ladder order.
+  - Security: new threats for data exfiltration through outbound requests and approver deception; egress controls and an "egress" tool trait; risk-based approval with code-enforced policy envelopes; output safety; MCP-specific controls.
+  - Examples: prompt-injection claims in the invoice and policy examples corrected; the research example splits web research from internal notes; the support example's refund rule matches the approval policy.
+  - Multi-agent examples redesigned: the research example (renamed `research-report-parallel-agents.md`) and the codebase migration example (renamed `codebase-migration-orchestrated-agents.md`) now use agent runs orchestrated by code, because their sub-tasks are known in advance; a new `incident-investigation-multi-agent.md` shows a justified supervisor-worker system. The price-monitoring eval now expects a hybrid workflow, and a new eval covers a justified multi-agent case.
+  - Technology selection notes AutoGen's maintenance mode and adds Microsoft Agent Framework; production readiness adds kill switches, an incident runbook, a per-call cost model and OpenTelemetry GenAI conventions; deployment patterns state the determinism rule for replay-based workflow engines.

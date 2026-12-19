@@ -18,11 +18,13 @@ Classify every tool and apply controls by class.
 
 | Class | Examples | Default control |
 |---|---|---|
-| Read-only, public | Web search, public docs lookup | Allowed |
+| Read-only, public | Web search, public docs lookup | Allowed; also has the egress trait (see below) |
 | Read-only, private | CRM lookup, internal search | Allowed within user's permissions |
 | Reversible write | Create draft, add label | Allowed with logging |
-| Irreversible or external write | Send email, issue refund, delete record, deploy | Human approval required |
+| Irreversible or external write | Send email, issue refund, delete record, deploy | Human approval, or a code-enforced policy envelope approved by an accountable owner |
 | Privileged | Change permissions, access credentials, run arbitrary code | Avoid; if required, sandbox and require approval |
+
+**Egress trait.** Independently of its class, mark every tool that can send data outside the system: URL fetch, web search (the query leaves the system), webhooks, email, and any output rendered with external links or images. A tool with the egress trait must not share a context with private data and untrusted content unless the controls in [security.md](security.md) (Outbound Requests) are in place.
 
 ## Integration Types
 
@@ -56,6 +58,13 @@ MCP is an open protocol for exposing tools, resources and prompts to AI applicat
 - Third-party systems already offer MCP servers that meet your security requirements.
 
 Evaluate each MCP server before adoption: who maintains it, what permissions it requests, what data it can reach, and how its authentication works. An MCP server is part of your attack surface.
+
+MCP-specific controls:
+
+- **Treat server metadata as untrusted.** Tool names, descriptions and annotations enter the model's context; a malicious or compromised server can use them to inject instructions. The specification tells clients to treat annotations as untrusted unless the server is trusted.
+- **Pin reviewed tool definitions.** A server can change its tool list after review; detect changes and re-review before the new definitions reach the agent.
+- **Get authorization right.** For remote servers, follow the specification's OAuth-based authorization; validate that tokens were issued for your server, and never pass a client's token through to downstream APIs.
+- Read the security best-practices page of the current MCP specification before deployment.
 
 ## Provider Tool-Calling
 

@@ -102,10 +102,15 @@ ozne-agents-ai/
 │
 ├── examples/
 │
-└── tests/
+├── tests/          # node --test
+├── evals/          # behaviour eval cases for scripts/run-evals.mjs
+├── scripts/        # install.mjs (install / --check), run-evals.mjs
+└── .github/        # CI workflow
 ```
 
 New directories and files may be introduced when technically justified.
+
+After changing runtime files (SKILL.md, LICENSE, references/, templates/, examples/), run `node --test` and, if the skill is installed locally, `node scripts/install.mjs --check`. Running `scripts/run-evals.mjs` calls Claude and consumes usage: do it only when the user asks.
 
 Keep the architecture modular. Avoid unnecessarily large files and duplicated documentation.
 

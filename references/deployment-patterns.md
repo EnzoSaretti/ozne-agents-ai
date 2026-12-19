@@ -36,6 +36,7 @@ Either way:
 
 - Make each step idempotent; retries are normal.
 - Keep model calls and tool calls as separate recorded steps so a retry does not repeat a completed side effect.
+- Engines that resume by replaying history require deterministic workflow code. Model calls, tool calls, clocks and random values must run in the engine's side-effect steps (often called activities), never directly in workflow code. Check the chosen engine's documentation for its exact rules.
 - Model human approvals as waiting for an external event, not as a blocked thread. See [agent-loops-and-state.md](agent-loops-and-state.md).
 
 ## Streaming to Users

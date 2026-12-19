@@ -85,6 +85,8 @@ Set and enforce, in code rather than in prompts:
 ## Anti-Patterns
 
 - One agent per job title in an org chart, with no isolation or parallelism benefit.
+- An LLM supervisor for sub-tasks that are known in advance; a loop in code does the same job more cheaply and reliably (see "Agents Under Deterministic Control" in [architecture-selection.md](architecture-selection.md)).
+- Manager agents that only track status or route work; that is a database and configuration.
 - Agents that only rephrase another agent's output.
 - Unbounded loops between a producer and a critic.
 - Shared mutable memory without ownership rules.

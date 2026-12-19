@@ -32,7 +32,7 @@ Revisit multi-agent only if evaluation shows a single agent failing because of c
 
 ## Agent Specification (summary)
 
-- **Tools**: `search_help_center` (read-only), `get_orders` (read-only, scoped to the authenticated customer), `get_shipment` (read-only), `create_return` (reversible write), `request_refund` (irreversible, approval above threshold), `handoff_to_human`.
+- **Tools**: `search_help_center` (read-only), `get_orders` (read-only, scoped to the authenticated customer), `get_shipment` (read-only), `create_return` (reversible write), `request_refund` (irreversible; runs automatically only inside a refund policy envelope enforced in code and approved by the support lead, such as an amount cap, eligible order states and a per-customer rate limit; anything outside it needs staff approval), `handoff_to_human`.
 - **Limits**: bounded tool calls per turn and cost per conversation.
 - **Memory**: conversation history with summarization for long chats; no long-term memory of customers beyond the existing CRM.
 

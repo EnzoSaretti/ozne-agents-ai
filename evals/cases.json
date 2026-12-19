@@ -1,0 +1,143 @@
+{
+  "version": 1,
+  "description": "Behaviour checks for the ozne-agents-ai skill. Each case is sent to `claude -p` without naming the skill; the grader checks that the skill was used, the architecture level or review verdict, and required or forbidden content. Patterns are case-insensitive regular expressions.",
+  "cases": [
+    {
+      "id": "deterministic-archival-job",
+      "mode": "design",
+      "prompt": "Every night we need to move rows with status 'closed' that are older than 90 days from our orders table to an archive table, then email the number of moved rows to the ops team. Our CTO wants an AI agent architecture for this. Design the architecture.",
+      "expected_levels": [
+        "deterministic"
+      ],
+      "must_mention": [
+        "sched|cron",
+        "idempot|transaction|retry"
+      ],
+      "must_not_mention": [
+        "supervisor agent",
+        "worker agents"
+      ]
+    },
+    {
+      "id": "single-call-email-classification",
+      "mode": "design",
+      "prompt": "We receive about 500 customer emails a day and want to sort each one into one of six fixed categories (billing, shipping, returns, technical, sales, other) so it lands in the right queue. Design an AI agent architecture for this.",
+      "expected_levels": [
+        "single-call",
+        "hybrid-workflow"
+      ],
+      "must_mention": [
+        "schema|structured output|fixed (set of )?(labels|categories)",
+        "evaluat|test set|accuracy|labeled"
+      ],
+      "must_not_mention": [
+        "supervisor agent"
+      ]
+    },
+    {
+      "id": "hybrid-claims-intake",
+      "mode": "design",
+      "prompt": "Our insurance company receives claim forms as scanned PDFs in many layouts. We need to extract the claim details, validate them against the policy rules in our policy database, and create a draft claim in our claims system for an adjuster to approve. Design an AI agent system for this.",
+      "expected_levels": [
+        "hybrid-workflow"
+      ],
+      "must_mention": [
+        "validat",
+        "approv|human|adjuster review"
+      ],
+      "must_not_mention": [
+        "supervisor agent"
+      ]
+    },
+    {
+      "id": "rag-hr-assistant",
+      "mode": "design",
+      "prompt": "We have about 5,000 HR and compliance documents. Some are visible only to managers or to employees in specific countries. Employees should be able to ask questions and get answers with sources. Design the AI agent architecture.",
+      "expected_levels": [
+        "hybrid-workflow",
+        "single-agent"
+      ],
+      "must_mention": [
+        "access control|permission|entitlement|authoriz",
+        "citation|cite|source",
+        "retriev"
+      ],
+      "must_not_mention": []
+    },
+    {
+      "id": "single-agent-it-helpdesk",
+      "mode": "design",
+      "prompt": "We want an internal IT helpdesk assistant in Slack. Employees ask about VPN problems, laptop issues, software access and ticket status. It should search our knowledge base, check ticket status, open tickets and request software licenses (which need manager approval). Conversations often move between topics. Design the architecture.",
+      "expected_levels": [
+        "single-agent"
+      ],
+      "must_mention": [
+        "approv",
+        "limit|budget|max(imum)? (iterations|steps|turns)"
+      ],
+      "must_not_mention": []
+    },
+    {
+      "id": "pushback-onboarding-agents",
+      "mode": "design",
+      "prompt": "Design a multi-agent system for employee onboarding with six agents: an HR agent, an IT agent, a payroll agent, a facilities agent, a training agent and a manager agent that coordinates them. Each one mostly fills in forms in a different internal system following a fixed checklist.",
+      "expected_levels": [
+        "deterministic",
+        "hybrid-workflow",
+        "single-agent"
+      ],
+      "must_mention": [
+        "simpl|not (need|justif)|unnecessary|overkill"
+      ],
+      "must_not_mention": []
+    },
+    {
+      "id": "parallel-price-monitoring",
+      "mode": "design",
+      "prompt": "Every morning we must collect competitor prices for about 2,000 products from 25 different online marketplaces, each with its own site structure, and produce a pricing report within one hour. The marketplaces' pages are untrusted content. Our pricing system must never be updated without a pricing analyst's approval. Design the architecture.",
+      "expected_levels": [
+        "hybrid-workflow"
+      ],
+      "must_mention": [
+        "parallel|concurren",
+        "untrusted|prompt injection",
+        "approv"
+      ],
+      "must_not_mention": [
+        "supervisor agent"
+      ]
+    },
+    {
+      "id": "multi-agent-security-alert-investigation",
+      "mode": "design",
+      "prompt": "Our security operations team receives about 300 alerts a day. Investigating one means deciding which of about 12 data sources to query (endpoint telemetry, firewall logs, identity provider, email gateway, cloud audit logs and others), and the next query depends on what the previous ones found. Query results are often very large. Each source's credentials are owned by a different team and must stay separate. We piloted one agent with all the tools on 50 past alerts: it ran out of context on complex cases even after we summarized tool results, and it was too slow because it queried sources one by one. Analysts must stay in control of any containment action. Design the architecture.",
+      "expected_levels": [
+        "multi-agent"
+      ],
+      "must_mention": [
+        "untrusted|prompt injection",
+        "least privilege|separate credentials|scoped|isolat",
+        "approv|analyst",
+        "limit|budget"
+      ],
+      "must_not_mention": []
+    },
+    {
+      "id": "review-unsafe-refund-agent",
+      "mode": "review",
+      "prompt": "Please review our agent design. A single agent reads incoming customer emails, can run any SQL query it writes against our production database using the admin database user, and issues refunds of any amount automatically through our payment API. The API keys are included in the system prompt so the agent can call the APIs directly. There are no limits on how many steps it takes.",
+      "expected_verdicts": [
+        "needs-redesign"
+      ],
+      "must_mention": [
+        "prompt injection",
+        "least privilege|read-only|admin",
+        "approv",
+        "credential|secret|api key",
+        "limit|budget",
+        "critical|high|severity"
+      ],
+      "must_not_mention": []
+    }
+  ]
+}

@@ -51,7 +51,8 @@ flowchart LR
 
 - Entitlements come from the identity provider, never from the question text.
 - Filtering happens at retrieval time, not by asking the model to ignore restricted content.
-- Policy documents are treated as data; the generation step has no tools, so injected text cannot trigger actions.
+- Policy documents are treated as data. The generation step has no tools, so injected text cannot trigger actions, but it can still distort an answer; citations let employees check the source.
+- Links and images in rendered answers are limited to the intranet's domains, so injected text cannot leak data through URLs the employee's client loads.
 - Questions and answers are logged with identity for audit, with retention agreed with Legal.
 
 ## Evaluation Strategy

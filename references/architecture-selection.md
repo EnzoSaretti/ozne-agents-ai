@@ -11,12 +11,12 @@ Start at the bottom. Move up one rung only when a concrete requirement cannot be
 | 1 | Deterministic automation | Steps, inputs and branches are known in advance; rules can express every decision. | Inputs are unstructured natural language, or decisions need judgment. |
 | 2 | Single LLM call (no loop) | One transformation: classify, extract, summarize, draft. Output can be validated. | The task needs several dependent steps or external data at runtime. |
 | 3 | Hybrid workflow | The process is mostly fixed, but some steps need language understanding or judgment. | The order of steps depends on what the model discovers. |
-| 4 | Single agent with tools | The path to the goal is not known in advance; the model must decide which tools to call and when to stop. | Context grows beyond what one agent can manage, or roles need hard isolation. |
-| 5 | Multi-agent system | Distinct sub-tasks need separate context, permissions, models or parallel execution, and a single agent measurably fails. | The only argument is "it mirrors a human team" or "it seems more powerful". |
+| 4 | Single agent with tools | The path to the goal is not known in advance; the model must decide which tools to call and when to stop. | Context still overflows after context-engineering measures (structured state, summaries, retrieval) have been tried and measured, or roles need hard isolation. |
+| 5 | Multi-agent system | Agents delegate to or communicate with each other under model control, because sub-tasks are only known at runtime and need separate context, permissions or models, and a simpler rung measurably fails. | The only argument is "it mirrors a human team" or "it seems more powerful", or the sub-tasks are known in advance (use code-orchestrated agent runs instead). |
 
 ## Decision Questions
 
-Answer these in order. The first "no" usually marks the right rung.
+Answer these in order. The first "yes" marks the rung; stop there.
 
 1. Can every decision be written as explicit rules? If yes, use deterministic automation.
 2. Is the work a single input-to-output transformation? If yes, use a single LLM call with output validation.
@@ -30,8 +30,15 @@ Answer these in order. The first "no" usually marks the right rung.
 - **Routing**: a classifier (model or rules) sends input to one of several specialized handlers.
 - **Parallelization**: independent sub-tasks run concurrently and are merged deterministically.
 - **Evaluator-optimizer**: one call produces output, another critiques it against explicit criteria, bounded by a maximum number of iterations.
+- **Orchestrator-workers**: a model breaks the task into sub-tasks decided at runtime and delegates them to workers. Use it only when the sub-tasks cannot be known in advance; when they can, use parallelization driven by code.
 
 These patterns usually deliver most of the value of "agents" with lower cost, latency and risk.
+
+## Agents Under Deterministic Control
+
+Running several agent instances from code is not a multi-agent system. A workflow that loops over a known list (one agent run per repository, per company, per document) and merges results deterministically sits at rung 3 or 4: code decides what runs, the agents never delegate to or talk to each other.
+
+Call a design multi-agent (rung 5) only when a model decides at runtime which agents run and what they receive, or when agents exchange messages. Prefer code-orchestrated agent runs whenever the sub-tasks are known in advance: they are cheaper, easier to test and easier to secure.
 
 ## Single-Agent Design Checklist (Rung 4)
 
