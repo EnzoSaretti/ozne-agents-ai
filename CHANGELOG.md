@@ -4,6 +4,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-19
+
 ### Changed
 
 - Discovery now asks for volume and deadlines, and deployment patterns explain how to size concurrency against a deadline and what to do when it is at risk.
