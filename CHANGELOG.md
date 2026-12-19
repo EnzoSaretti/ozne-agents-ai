@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Changed
+
+- Sources: five Anthropic articles (eight citations in the references) moved permanently from `/engineering/` to `/research/`; the links now point to the new addresses. Found by `npm run check:links`. The "Last verified" dates are unchanged because not every source in those files was rechecked.
+
 ## [0.3.0] - 2026-12-19
 
 Prepared locally; not tagged or published.

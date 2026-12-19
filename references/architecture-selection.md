@@ -75,6 +75,6 @@ Every recommendation states:
 
 Last verified: December 2026.
 
-- [Anthropic, Building effective agents](https://www.anthropic.com/engineering/building-effective-agents): definitions of prompt chaining, routing, parallelization, orchestrator-workers and evaluator-optimizer; the distinction between workflows and agents; starting simple.
-- [Anthropic, How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system): when multi-agent systems help (parallel work, information beyond one context window) and their token cost.
+- [Anthropic, Building effective agents](https://www.anthropic.com/research/building-effective-agents): definitions of prompt chaining, routing, parallelization, orchestrator-workers and evaluator-optimizer; the distinction between workflows and agents; starting simple.
+- [Anthropic, How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system): when multi-agent systems help (parallel work, information beyond one context window) and their token cost.
 - [Cemri et al., Why Do Multi-Agent LLM Systems Fail? (arXiv:2503.13657)](https://arxiv.org/abs/2503.13657): taxonomy of multi-agent failure modes.

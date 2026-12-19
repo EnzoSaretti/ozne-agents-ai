@@ -81,5 +81,5 @@ Last verified: December 2026.
 - [MCP specification, Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools): tool definitions, list changes, error handling, untrusted annotations and human-in-the-loop guidance.
 - [MCP specification, Authorization](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization): OAuth-based authorization for HTTP transports.
 - [MCP specification, Security best practices](https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices): audience validation and the prohibition of token passthrough.
-- [Anthropic, Writing effective tools for agents](https://www.anthropic.com/engineering/writing-tools-for-agents): clear descriptions, consolidated tools, compact outputs and actionable errors.
+- [Anthropic, Writing effective tools for agents](https://www.anthropic.com/research/writing-tools-for-agents): clear descriptions, consolidated tools, compact outputs and actionable errors.
 - [Anthropic, Tool search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool): tool-selection accuracy and context cost with large tool sets.
