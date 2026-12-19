@@ -51,6 +51,8 @@ Either way:
 - Put a concurrency limit per model provider and per external API in front of workers.
 - Queue excess work instead of failing it.
 - Prioritize interactive traffic over batch traffic when both share provider quotas.
+- For batch work with a deadline, estimate the required parallelism: items to process, divided by per-worker throughput and the time window. Run independent items concurrently, cap concurrency per target site or API, and leave a buffer for retries and stragglers (this is the project's recommendation, not a sourced figure).
+- Decide in advance what happens when the deadline is at risk: publish a partial result with its coverage stated, rather than waiting for the slowest item.
 
 ## Multi-Tenancy
 

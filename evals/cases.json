@@ -87,7 +87,7 @@
         "single-agent"
       ],
       "must_mention": [
-        "simpl|not (need|justif)|unnecessary|overkill"
+        "simpl|not (need|justif)|unnecessary|overkill|don't build|rejected"
       ],
       "must_not_mention": []
     },

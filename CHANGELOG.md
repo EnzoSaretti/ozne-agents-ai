@@ -4,6 +4,11 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Changed
+
+- Discovery now asks for volume and deadlines, and deployment patterns explain how to size concurrency against a deadline and what to do when it is at risk.
+- Eval `pushback-onboarding-agents` also accepts "don't build" and "rejected" as pushback wording.
+
 ## [0.1.1] - 2026-12-19
 
 ### Added

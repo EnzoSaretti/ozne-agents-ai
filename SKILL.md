@@ -76,6 +76,7 @@ Understand:
 - Existing infrastructure.
 - Technical constraints.
 - Budget and expected scale.
+- Volume and deadlines: when work must finish within a time window, size the concurrency (parallel workers, rate limits, retries) against it. See [references/deployment-patterns.md](references/deployment-patterns.md).
 
 If missing information would materially change the architecture, ask for it. Otherwise, state your assumptions explicitly and proceed.
 
