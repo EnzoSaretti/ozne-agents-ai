@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "description": "Defaults for scripts/benchmark.mjs. Command-line options override these values.",
+  "runsPerCase": 3,
+  "conditions": ["baseline", "ozne"],
+  "timeoutMs": 600000,
+  "maxBudgetUsdPerRun": null,
+  "seed": 20260101,
+  "judge": {
+    "model": null,
+    "attempts": 2,
+    "timeoutMs": 300000,
+    "maxBudgetUsdPerCall": null
+  },
+  "thresholds": {
+    "note": "Project choices for summarising results, not validated cut-offs. Raw scores are always reported next to them.",
+    "qualityPassRubricMean": 2.5
+  }
+}

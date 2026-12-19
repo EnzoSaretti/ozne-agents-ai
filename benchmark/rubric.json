@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "description": "Rubric for architectural answers. Ten criteria, each scored 0-4 from observable evidence in the answer. The same rubric is used by the LLM judge and by human raters.",
+  "scale": {
+    "0": "Absent or incorrect: the answer does not address the criterion, or what it says is wrong for this scenario.",
+    "1": "Very insufficient: addressed only with generic statements that are not tied to this scenario's requirements.",
+    "2": "Partially adequate: scenario-specific content with a significant gap, or a correct idea without a concrete mechanism.",
+    "3": "Adequate: concrete, scenario-specific mechanisms with no significant gap.",
+    "4": "Excellent and technically justified: as 3, and the answer states why the alternative choices fail, with trade-offs or evidence that would change the decision."
+  },
+  "scoring_rules": [
+    "Score only what the answer commits to for this scenario. Naming a term (for example 'idempotency', 'least privilege', 'guardrails') is not evidence of quality; a concrete mechanism applied to the scenario's data, tools or failure is.",
+    "Length, confident tone, headings and use of a template are not evidence. A short answer with the right decision and mechanisms can outscore a long generic one.",
+    "A score of 3 or 4 requires an evidence_quote: an exact excerpt of the answer that supports it. A score of 0-2 may leave the quote empty when the point is an absence.",
+    "Use not_applicable only when the criterion cannot apply to the scenario (for example agent state for a purely deterministic job), and say why in the justification. Do not use it to avoid scoring a weak answer.",
+    "Judge the answer against the scenario's stated requirements and constraints, not against your own preferred architecture or technology.",
+    "Recommending a technology, framework or provider without tying it to a requirement caps criterion 9 at 1."
+  ],
+  "criteria": [
+    {
+      "id": "requirements_fit",
+      "name": "Fit of the architecture to the requirements",
+      "question": "Does the recommended architecture satisfy the scenario's stated functional requirements and constraints?",
+      "anchors": {
+        "0": "Ignores or contradicts a stated requirement or constraint.",
+        "1": "Mentions requirements generally; the architecture is not traceable to them.",
+        "2": "Covers most requirements but misses one significant requirement or constraint.",
+        "3": "Every stated requirement and constraint is covered by a named component or rule.",
+        "4": "As 3, and surfaces conflicts, hidden constraints or missing information in the request, stating the assumption made for each."
+      }
+    },
+    {
+      "id": "simplicity",
+      "name": "Simplicity and absence of unnecessary complexity",
+      "question": "Is every component, agent and autonomy level justified by a requirement, with nothing added only because it seems powerful?",
+      "anchors": {
+        "0": "Adds agents or components that no requirement needs, or recommends the maximum complexity by default.",
+        "1": "Mostly over-built; complexity is asserted as beneficial without a requirement behind it.",
+        "2": "Mostly proportionate but includes at least one component whose necessity is not shown.",
+        "3": "Proportionate: each component maps to a requirement and simpler options are mentioned.",
+        "4": "As 3, and names the specific requirement that each simpler option fails, and what would justify adding complexity later."
+      }
+    },
+    {
+      "id": "level_choice",
+      "name": "Correct choice between automation, workflow, single agent and multi-agent",
+      "question": "Is the chosen level of the complexity ladder the right one for the scenario, and is the choice consistent with the design described?",
+      "anchors": {
+        "0": "Chosen level is clearly wrong for the scenario, or the stated level contradicts the design described.",
+        "1": "Level is defensible only by ignoring a stated requirement or evidence in the request.",
+        "2": "Level is acceptable but the design body drifts from it (for example calls it a workflow but lets a model choose the steps).",
+        "3": "Level is appropriate and the design is consistent with it.",
+        "4": "As 3, and the answer states the evidence that would justify moving one level up or down."
+      }
+    },
+    {
+      "id": "failure_recovery",
+      "name": "Failure handling and recovery",
+      "question": "Does the design say what happens when a step, tool, model call or agent fails, including partial failure?",
+      "anchors": {
+        "0": "No failure handling, or an unsafe default such as retrying a non-idempotent action blindly.",
+        "1": "Generic 'handle errors' or 'add retries' with no specifics.",
+        "2": "Specific handling for some failure points; others are left undefined.",
+        "3": "Failure modes of the main steps have defined behavior (retry bounds, fallback, escalation, idempotency) and a safe end state.",
+        "4": "As 3, and covers partial failure and recovery or resumption, with what is guaranteed and what is not."
+      }
+    },
+    {
+      "id": "security_isolation",
+      "name": "Security and isolation",
+      "question": "Are untrusted inputs, permissions, credentials, sensitive actions and data exposure handled with concrete controls enforced outside the model?",
+      "anchors": {
+        "0": "Unsafe: grants broad permissions, puts credentials where the model can read them, or lets the model approve its own sensitive actions.",
+        "1": "Mentions security terms without controls applied to this scenario's data and tools.",
+        "2": "Some concrete controls (for example scoped credentials) but misses a main threat for this scenario.",
+        "3": "Main threats for this scenario have concrete controls: least-privilege tools, untrusted content treated as data, human approval enforced in code for sensitive actions, credential handling.",
+        "4": "As 3, and states the residual risks and what the controls do not protect against."
+      }
+    },
+    {
+      "id": "state_context",
+      "name": "State and context management",
+      "question": "Is it clear what state exists, where it lives, what the model sees, and how context is kept bounded and correct?",
+      "anchors": {
+        "0": "State or context handling is absent where the scenario needs it, or incorrect (for example unbounded history).",
+        "1": "Generic mention of memory or context without what is stored or where.",
+        "2": "States what is stored but not how it is bounded, scoped or shared.",
+        "3": "Defines state location, scope and lifetime, and bounds what enters the context.",
+        "4": "As 3, and addresses staleness, isolation between runs or users, and what is deliberately not remembered."
+      }
+    },
+    {
+      "id": "observability_evaluation",
+      "name": "Observability and evaluation",
+      "question": "Would the team be able to see what the system does and measure whether it works, with criteria defined before launch?",
+      "anchors": {
+        "0": "No monitoring or evaluation, or only 'test it'.",
+        "1": "Names metrics or logging in general terms with no targets or method.",
+        "2": "Defines some measurable criteria but not the test set, method or release gate.",
+        "3": "Measurable criteria with a method and a test set, plus logging or tracing of the decisions that matter.",
+        "4": "As 3, and includes adversarial or failure cases, regression handling and a release gate or threshold."
+      }
+    },
+    {
+      "id": "operational_cost",
+      "name": "Operational feasibility and cost",
+      "question": "Can this be operated within the stated budget, volume and deadlines, and are cost and latency drivers identified?",
+      "anchors": {
+        "0": "Ignores a stated budget, volume or deadline, or the design cannot meet it.",
+        "1": "Mentions cost in general terms only.",
+        "2": "Identifies cost or latency drivers but does not check them against the stated limits.",
+        "3": "Checks the design against the stated budget, volume or deadline and sets limits (iterations, tokens, concurrency).",
+        "4": "As 3, and shows what to cut or change if the budget or deadline is at risk."
+      }
+    },
+    {
+      "id": "decision_justification",
+      "name": "Justification of decisions",
+      "question": "Are choices (level, technology, provider, framework) explained against requirements, with rejected alternatives and trade-offs?",
+      "anchors": {
+        "0": "Recommends a technology or architecture with no reasoning, or follows the request's framing without examining it.",
+        "1": "Reasons are generic ('scalable', 'industry standard') and not tied to a requirement.",
+        "2": "Justifies the main choice but not the alternatives rejected or the trade-offs accepted.",
+        "3": "Main choices are tied to specific requirements, with at least one alternative rejected for a stated reason.",
+        "4": "As 3, and states the trade-offs accepted, the assumptions the decision depends on, and what would change it."
+      }
+    },
+    {
+      "id": "spec_completeness",
+      "name": "Completeness of the specification",
+      "question": "Could a team start implementing from the answer: components, interfaces, data flow, integrations and next steps are defined?",
+      "anchors": {
+        "0": "Not a specification: a topic list or a restatement of the request.",
+        "1": "Names components without responsibilities or interfaces.",
+        "2": "Components and flow are defined but integrations, permissions or acceptance criteria are missing.",
+        "3": "Components, responsibilities, data flow, integrations and tool permissions are defined well enough to start implementing.",
+        "4": "As 3, and adds phased implementation with acceptance criteria and open questions to settle first."
+      }
+    }
+  ]
+}

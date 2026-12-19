@@ -6,10 +6,10 @@ Security fixes are made on the latest release and on `main`. Older releases are 
 
 ## What to Report
 
-This project contains guidance for designing AI agent systems plus two Node.js scripts. Please report:
+This project contains guidance for designing AI agent systems plus Node.js scripts (an installer, an eval runner, a benchmark runner and source and link checkers). Please report:
 
 - **Unsafe guidance**: advice in `SKILL.md`, `references/`, `templates/` or `examples/` that would lead people to build an insecure system, for example a missing threat, a control that does not work, or an example that overstates its own safety.
-- **Script vulnerabilities**: problems in `scripts/install.mjs` or `scripts/run-evals.mjs`, for example writing or deleting files outside the intended folder, or running commands with unintended permissions.
+- **Script vulnerabilities**: problems in anything under `scripts/`, for example writing or deleting files outside the intended folder, running commands with unintended permissions, `scripts/check-links.mjs` contacting hosts it should refuse (private or local addresses, non-https URLs), or `scripts/benchmark.mjs` giving the model more tools than documented.
 - **Skill-level risks**: content in the skill that could be used to inject instructions into an assistant that loads it.
 
 Out of scope: vulnerabilities in Claude Code, model providers or third-party frameworks themselves. Report those to their maintainers.

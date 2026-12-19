@@ -28,7 +28,7 @@ function listMarkdown(dir) {
 
 function allMarkdownFiles() {
   const rootFiles = readdirSync(ROOT).filter((f) => f.endsWith('.md'));
-  return [...rootFiles, ...CONTENT_DIRS.flatMap(listMarkdown)];
+  return [...rootFiles, ...CONTENT_DIRS.flatMap(listMarkdown), ...listMarkdown('docs')];
 }
 
 // Minimal YAML frontmatter reader for top-level scalar fields.
@@ -161,7 +161,7 @@ test('Architecture workflow has the seven stages in order', () => {
 // --- Project structure ----------------------------------------------------
 
 test('required root files exist', () => {
-  for (const f of ['SKILL.md', 'README.md', 'LICENSE', 'CHANGELOG.md', 'CLAUDE.md', '.gitignore', '.gitattributes', 'CONTRIBUTING.md', 'SECURITY.md', 'CODE_OF_CONDUCT.md']) {
+  for (const f of ['SKILL.md', 'README.md', 'LICENSE', 'CHANGELOG.md', 'CLAUDE.md', '.gitignore', '.gitattributes', 'CONTRIBUTING.md', 'SECURITY.md', 'CODE_OF_CONDUCT.md', 'package.json']) {
     assert.ok(existsSync(join(ROOT, f)), `missing ${f}`);
   }
 });
@@ -297,4 +297,152 @@ test('every reference ends with a dated Sources section', () => {
     }
   }
   assert.deepEqual(problems, [], problems.join('\n'));
+});
+
+// --- Version, commands and positioning (0.3.0) ------------------------------------------------
+
+const readJson = (p) => JSON.parse(read(p));
+
+test('package.json is private, has no dependencies and shares its version with the CHANGELOG and README', () => {
+  const pkg = readJson('package.json');
+  assert.equal(pkg.name, SKILL_NAME);
+  assert.equal(pkg.private, true, 'the project is not published to npm');
+  assert.equal(pkg.license, 'MIT');
+  for (const key of ['dependencies', 'devDependencies', 'optionalDependencies', 'peerDependencies']) {
+    assert.ok(!pkg[key] || Object.keys(pkg[key]).length === 0, `${key} must stay empty: the project has no dependencies`);
+  }
+  assert.match(pkg.engines.node, /22/, 'engines.node documents the minimum Node.js version');
+  const latest = [...read('CHANGELOG.md').matchAll(/^## \[(\d+\.\d+\.\d+)\] - /gm)][0][1];
+  assert.equal(pkg.version, latest, 'package.json version must match the latest CHANGELOG release');
+  assert.match(read('README.md'), new RegExp(`current release is ${pkg.version.replace(/\./g, '\\.')}\\b`));
+});
+
+test('every npm script and every command named in the documentation exists', () => {
+  const pkg = readJson('package.json');
+  const problems = [];
+  for (const [name, command] of Object.entries(pkg.scripts)) {
+    for (const file of command.match(/scripts\/[\w./-]+\.mjs/g) ?? []) {
+      if (!existsSync(join(ROOT, file))) problems.push(`package.json script "${name}" runs missing ${file}`);
+    }
+  }
+  const documented = ['README.md', 'CONTRIBUTING.md', 'CLAUDE.md', ...listMarkdown('docs')];
+  for (const file of documented) {
+    const text = read(file);
+    for (const [, name] of text.matchAll(/npm run ([\w:-]+)/g)) {
+      if (!(name in pkg.scripts)) problems.push(`${file}: "npm run ${name}" is not a package.json script`);
+    }
+    for (const [, script] of text.matchAll(/node (scripts\/[\w./-]+\.mjs)/g)) {
+      if (!existsSync(join(ROOT, script))) problems.push(`${file}: documents missing ${script}`);
+    }
+  }
+  assert.deepEqual(problems, [], problems.join('\n'));
+  for (const required of ['test', 'benchmark', 'benchmark:baseline', 'benchmark:ozne', 'benchmark:report', 'check:links', 'check:sources']) {
+    assert.ok(required in pkg.scripts, `missing npm script ${required}`);
+  }
+});
+
+test('README follows the planned structure and stays a reasonable size', () => {
+  const readme = read('README.md');
+  const sections = headings(readme, 2);
+  assert.deepEqual(sections, [
+    'Project Overview', 'Why OZNE Exists', 'Core Principle', 'Architecture Decision Ladder', 'Three Practical Demonstrations',
+    'Key Capabilities', 'Quick Start', 'Installation', 'Review Mode', 'Evaluation and Benchmarking', 'Supported Technologies',
+    'Provider Neutrality vs Runtime Compatibility', 'Security Considerations', 'Project Structure', 'Contributing',
+    'Sources and Maintenance', 'License',
+  ]);
+  assert.ok(readme.split('\n').length < 260, 'keep the README short; move detail into docs/');
+  assert.match(readme, /Start with the simplest architecture that works/);
+});
+
+test('the README separates content neutrality from runtime compatibility', () => {
+  const section = read('README.md').split('## Provider Neutrality vs Runtime Compatibility')[1].split('\n## ')[0];
+  assert.match(section, /Content neutrality/);
+  assert.match(section, /Runtime and integration/);
+  assert.match(section, /Claude Code skill/);
+  assert.match(section, /not tested with other coding agents/i);
+  assert.match(section, /does not mean the skill runs inside them/i);
+});
+
+test('positioning claims are qualified: no unqualified production-ready, guaranteed or fully secure', () => {
+  const files = ['README.md', 'SKILL.md', 'CLAUDE.md', 'CONTRIBUTING.md', ...listMarkdown('docs'), ...listMarkdown('examples'), ...listMarkdown('templates')];
+  const offenders = [];
+  for (const file of files) {
+    read(file).split('\n').forEach((line, i) => {
+      if (/production[- ](ready|grade)|fully secure|\bguarantee[sd]?\b|bulletproof|provider[- ]independent/i.test(line)
+        && !/\b(not|never|no|nor|without|do not|does not)\b/i.test(line)) {
+        offenders.push(`${file}:${i + 1}: ${line.trim().slice(0, 100)}`);
+      }
+    });
+  }
+  assert.deepEqual(offenders, [], `unqualified absolute claims:\n${offenders.join('\n')}`);
+});
+
+test('the three demonstrations have the required sections and a diagram, and reach different decisions', () => {
+  const demos = {
+    'examples/demo-1-csv-pipeline-no-agent.md': /\| 1\. Deterministic automation \| \*\*Selected\.\*\*/,
+    'examples/demo-2-docs-assistant-single-agent.md': /\| 4\. Single agent with tools \| \*\*Selected\.\*\*/,
+    'examples/demo-3-investigation-supervisor-worker.md': /\| 5\. Multi-agent, supervisor-worker \| \*\*Selected\.\*\*/,
+  };
+  for (const [file, selected] of Object.entries(demos)) {
+    const text = read(file);
+    const sections = headings(text, 2);
+    for (const required of ['Request', 'Requirements Analysis', 'Architecture Decision', 'Design', 'Risks', 'Security Considerations', 'Evaluation Strategy', 'Takeaway']) {
+      assert.ok(sections.includes(required), `${file} missing: ${required}`);
+    }
+    assert.ok(headings(text, 3).includes('Components') || headings(text, 3).some((h) => /^Components/.test(h)), `${file} needs a Components subsection`);
+    assert.equal((text.match(/```mermaid/g) ?? []).length, 1, `${file} needs one Mermaid diagram`);
+    assert.match(text, selected, `${file} must select its rung`);
+    assert.match(text, /illustrative/i, `${file} must label its figures as illustrative`);
+  }
+  assert.ok(read('README.md').includes('examples/demo-1-csv-pipeline-no-agent.md'));
+});
+
+test('demo 1 keeps the model out of the main flow and demo 3 justifies each multi-agent condition', () => {
+  const demo1 = read('examples/demo-1-csv-pipeline-no-agent.md');
+  assert.match(demo1, /Deterministic automation \| \*\*Selected/);
+  assert.match(demo1, /no model in the main flow/i);
+  const demo3 = read('examples/demo-3-investigation-supervisor-worker.md');
+  for (const idea of [/Context isolation/, /Permission isolation/, /Parallelism/, /Independent verification/, /failed|ran out of context/i]) {
+    assert.match(demo3, idea);
+  }
+});
+
+test('CI keeps the OS and Node matrix, and the link check is a separate non-blocking workflow', () => {
+  const tests = read('.github/workflows/test.yml');
+  assert.match(tests, /os: \[ubuntu-latest, windows-latest\]/);
+  assert.match(tests, /node: \[22, 24, 26\]/);
+  assert.match(tests, /node --test/);
+  assert.match(tests, /benchmark\.mjs run --dry-run/);
+  assert.match(tests, /check-sources\.mjs/);
+  assert.doesNotMatch(tests, /check-links/, 'the network link check must not run in the test matrix');
+  const links = read('.github/workflows/links.yml');
+  assert.match(links, /continue-on-error: true/);
+  assert.match(links, /check-links\.mjs/);
+  assert.match(links, /schedule:/);
+  assert.match(links, /permissions:\s*\n\s*contents: read/);
+});
+
+test('local results and reports are git-ignored', () => {
+  const ignore = read('.gitignore');
+  for (const path of ['evals/results/', 'benchmark/results/', 'reports/']) assert.ok(ignore.includes(path), `.gitignore must list ${path}`);
+});
+
+test('scripts avoid dependencies and shell-outs that break on Windows', () => {
+  const offenders = [];
+  const scripts = readdirSync(join(ROOT, 'scripts'), { recursive: true }).filter((f) => String(f).endsWith('.mjs'));
+  for (const f of scripts) {
+    const text = read(join('scripts', String(f)));
+    for (const [, spec] of text.matchAll(/from '([^']+)'/g)) {
+      if (!spec.startsWith('node:') && !spec.startsWith('.')) offenders.push(`scripts/${f}: imports ${spec}`);
+    }
+    if (/\bexecSync\(|shell:\s*true/.test(text)) offenders.push(`scripts/${f}: uses a shell`);
+  }
+  assert.deepEqual(offenders, [], offenders.join('\n'));
+});
+
+test('README numbers about the eval cases match evals/cases.json', () => {
+  const n = readJson('evals/cases.json').cases.length;
+  const readme = read('README.md');
+  assert.match(readme, new RegExp(`on ${n} cases`), `README should say "on ${n} cases"`);
+  assert.match(readme, new RegExp(`${n} cases, 2 conditions, 3 runs\\) is ${n * 6} model runs`), `README should state the default run count (${n * 6})`);
 });

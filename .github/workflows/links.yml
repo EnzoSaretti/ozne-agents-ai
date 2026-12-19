@@ -1,0 +1,50 @@
+name: Source links
+
+# Checks that the URLs in the references' Sources sections still respond.
+# This job reports; it never edits files and it never blocks a merge: a broken
+# link needs a human to find the new source, and 403/429/timeouts are often
+# just bot protection or a temporary outage. See docs/sources-maintenance.md.
+
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'references/**'
+      - 'scripts/check-links.mjs'
+      - 'scripts/lib/links.mjs'
+      - 'scripts/lib/sources.mjs'
+      - 'scripts/link-check.config.json'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: links-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  links:
+    name: Check source links
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Non-blocking: a failing result is shown in the run and its summary without failing the pull request.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Check source links (404 and 410 fail; 403, 429 and timeouts are inconclusive)
+        run: node scripts/check-links.mjs --out reports/link-check
+
+      - name: Upload the link report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: link-check-report
+          path: reports/link-check/
+          if-no-files-found: ignore

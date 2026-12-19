@@ -21,5 +21,9 @@ npm-debug.log*
 .env
 .env.*
 
-# Behaviour eval outputs (local runs)
+# Behaviour eval outputs and benchmark results (local runs; may contain model answers)
 evals/results/
+benchmark/results/
+
+# Link check reports
+reports/

@@ -35,3 +35,9 @@ jobs:
 
       - name: Eval cases load (no calls to Claude)
         run: node scripts/run-evals.mjs --dry-run
+
+      - name: Benchmark plan loads (no calls to Claude)
+        run: node scripts/benchmark.mjs run --dry-run
+
+      - name: Sources are well formed (offline)
+        run: node scripts/check-sources.mjs

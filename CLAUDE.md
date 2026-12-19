@@ -10,12 +10,12 @@ The project aims to establish professional engineering standards for modern agen
 
 ## Core Mission
 
-Transform business requirements and technical problems into reliable, secure, scalable, maintainable, and production-ready AI agent architectures.
+Transform business requirements and technical problems into reliable, secure, scalable, maintainable, and production-oriented AI agent architectures. Recommendations are backed by explicit requirements, security controls, evaluation criteria and operational readiness checks; whether a system is production-ready depends on implementation, testing, the environment, security review and real operation, so never claim it is.
 
 The project combines three disciplines:
 
 1. Universal Agent Architecture.
-2. Production-Grade Agent Engineering.
+2. Production-Oriented Agent Engineering.
 3. Autonomous Multi-Agent Systems.
 
 ## Development Philosophy
@@ -105,15 +105,18 @@ ozne-agents-ai/
 │
 ├── examples/
 │
+├── package.json    # npm scripts only; no dependencies
 ├── tests/          # node --test
-├── evals/          # behaviour eval cases for scripts/run-evals.mjs
-├── scripts/        # install.mjs (install / --check), run-evals.mjs
-└── .github/        # CI workflow
+├── evals/          # behaviour and benchmark cases (cases.json)
+├── benchmark/      # rubric, judge prompt, defaults; results are git-ignored
+├── scripts/        # install.mjs, run-evals.mjs, benchmark.mjs, check-sources.mjs, check-links.mjs, lib/
+├── docs/           # benchmark and source-maintenance guides
+└── .github/        # CI workflows (tests; separate link check)
 ```
 
 New directories and files may be introduced when technically justified.
 
-After changing runtime files (SKILL.md, LICENSE, references/, templates/, examples/), run `node --test` and, if the skill is installed locally, `node scripts/install.mjs --check`. Running `scripts/run-evals.mjs` calls Claude and consumes usage: do it only when the user asks.
+After changing runtime files (SKILL.md, LICENSE, references/, templates/, examples/), run `node --test` and, if the skill is installed locally, `node scripts/install.mjs --check`. After changing a reference's Sources section also run `npm run check:sources`. Running `scripts/run-evals.mjs` or `scripts/benchmark.mjs` (without `--dry-run`) calls Claude and consumes usage: do it only when the user asks. `npm run check:links` uses the network and only reports; never edit source URLs automatically.
 
 Keep the architecture modular. Avoid unnecessarily large files and duplicated documentation.
 
