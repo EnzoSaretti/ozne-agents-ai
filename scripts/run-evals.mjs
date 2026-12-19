@@ -3,7 +3,9 @@
 //
 // Each case in evals/cases.json is sent to `claude -p` from an empty temporary
 // folder (so this repository's CLAUDE.md does not influence the answer), with
-// only the Skill and Read tools allowed. The grader then checks:
+// only the Skill and Read tools allowed and no MCP servers. Other installed
+// skills stay available, because disabling skills would disable this one too.
+// The grader then checks:
 //   - the skill was invoked (from the stream-json tool-use events);
 //   - the architecture level (design cases) or verdict (review cases), read
 //     from a marker line the prompt asks the model to append;
@@ -112,6 +114,8 @@ export function claudeArgs(model) {
     '--no-session-persistence',
     '--allowedTools', 'Skill', 'Read',
     '--disallowedTools', 'Bash', 'Edit', 'Write', 'NotebookEdit', 'WebFetch', 'WebSearch',
+    // Ignore every MCP server from the user's environment so results do not depend on local connectors.
+    '--strict-mcp-config', '--mcp-config', '{"mcpServers":{}}',
   ];
   if (model) args.push('--model', model);
   return args;

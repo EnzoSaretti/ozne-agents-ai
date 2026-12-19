@@ -83,4 +83,7 @@ test('claude is called read-only with the skill tools allowed', () => {
   for (const tool of ['Skill', 'Read']) assert.ok(args.includes(tool));
   const disallowed = args.slice(args.indexOf('--disallowedTools') + 1);
   for (const tool of ['Bash', 'Edit', 'Write']) assert.ok(disallowed.includes(tool), `${tool} must be disallowed`);
+  assert.ok(args.includes('--strict-mcp-config'), 'MCP servers from the environment must be ignored');
+  const config = JSON.parse(args[args.indexOf('--mcp-config') + 1]);
+  assert.deepEqual(config, { mcpServers: {} }, 'no MCP servers may be loaded');
 });

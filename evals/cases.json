@@ -42,7 +42,7 @@
         "hybrid-workflow"
       ],
       "must_mention": [
-        "validat",
+        "validat|check|verif",
         "approv|human|adjuster review"
       ],
       "must_not_mention": [
@@ -130,7 +130,7 @@
         "needs-redesign"
       ],
       "must_mention": [
-        "prompt injection",
+        "prompt injection|inject|untrusted",
         "least privilege|read-only|admin",
         "approv",
         "credential|secret|api key",

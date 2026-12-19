@@ -130,8 +130,9 @@ node scripts/run-evals.mjs --grade evals/results/<run>   # re-grade saved output
 Notes:
 
 - Running the evals calls `claude -p` once per case and consumes your Claude usage.
-- Each case runs in an empty temporary folder with only the `Skill` and `Read` tools allowed; shell, file editing and web tools are disabled.
-- Your personal Claude Code settings and global `CLAUDE.md` still apply, so results can differ between machines.
+- Each case runs in an empty temporary folder with only the `Skill` and `Read` tools allowed; shell, file editing and web tools are disabled, and MCP servers from your environment are not loaded.
+- Your personal Claude Code settings, global `CLAUDE.md` and other installed skills still apply (skills cannot be disabled selectively), so results can differ between machines.
+- A full run of the current cases cost about $8 in reported usage on the author's machine (December 2026); cost depends on model and settings.
 - To read the decision reliably, the prompt asks Claude to end with an `ARCHITECTURE_LEVEL:` or `REVIEW_VERDICT:` line. Pattern checks are a coarse signal; read the saved answers in `evals/results/` before drawing conclusions.
 
 ## Contributing
