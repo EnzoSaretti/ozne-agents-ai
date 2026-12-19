@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-19
+
+First public release.
+
 ### Added
 
 - `SKILL.md` for AI Agents Architect (skill name `ozne-agents-ai`): identity, core principles, seven-stage architecture workflow, Review Mode, multi-agent engineering rules, security requirements and output standards.
@@ -12,13 +16,13 @@ All notable changes to this project are documented here. The format follows [Kee
 - `examples/`: hybrid invoice-processing workflow, RAG policy assistant, single-agent customer support assistant, research reports with agent runs orchestrated by code, codebase migration on a durable workflow, and a justified supervisor-worker incident investigation system.
 - `tests/`: structural tests for frontmatter, skill name, required files, internal links, template sections and consistency between `CLAUDE.md` and `SKILL.md`.
 - `README.md` with installation steps for macOS, Linux and Windows; `LICENSE` (MIT); `.gitignore`; `.gitattributes`; this changelog.
-
+- `CONTRIBUTING.md`, `SECURITY.md` (private reporting through GitHub) and `CODE_OF_CONDUCT.md` (Contributor Covenant 2.1, adopted by reference).
 - `scripts/install.mjs`: cross-platform installer with `--check` (sync verification), `--dry-run`, `--prune` and `--target`; refuses targets not named `ozne-agents-ai`.
 - `evals/cases.json` and `scripts/run-evals.mjs`: nine behaviour evals run through `claude -p`, graded on skill use, architecture level or review verdict, and required or forbidden content.
 - `tests/install.test.mjs` and `tests/evals.test.mjs`: tests for the installer and the eval grader (no calls to Claude).
 - `.github/workflows/test.yml`: CI running the tests on Ubuntu and Windows with Node.js 22, 24 and 26.
 
-### Changed
+### Changed during pre-release development
 
 - Skill name changed from `ai-agents-architect` to `ozne-agents-ai` to match the repository and installed folder name.
 - `CLAUDE.md` now points to `SKILL.md` for the output structure instead of keeping a separate, diverging list.

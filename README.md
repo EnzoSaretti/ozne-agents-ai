@@ -33,6 +33,7 @@ ozne-agents-ai/
 ├── scripts/          # install.mjs (install and sync check), run-evals.mjs (behaviour evals)
 ├── .github/          # CI workflow running the tests
 ├── CLAUDE.md         # Instructions for contributors working with Claude Code
+├── CONTRIBUTING.md, SECURITY.md, CODE_OF_CONDUCT.md
 ├── CHANGELOG.md
 └── LICENSE
 ```
@@ -137,11 +138,15 @@ Notes:
 
 ## Contributing
 
-- `SKILL.md` is the single source of truth for the workflow and output structure; other files link to it instead of restating it.
-- Keep `SKILL.md` focused on workflow and essential instructions; put specialized knowledge in `references/`.
-- Do not state provider prices, limits or capabilities as fixed facts; direct readers to verify current documentation.
-- Run the tests before submitting changes and record notable changes in [CHANGELOG.md](CHANGELOG.md).
-- When you change how the skill should behave, add or update a case in `evals/cases.json`.
+Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) for the content guidelines, development setup and pull request checklist. Participation is governed by the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## Security
+
+Do not report vulnerabilities in public issues. See [SECURITY.md](SECURITY.md) for how to report them privately.
+
+## Versioning
+
+Releases follow [Semantic Versioning](https://semver.org/); see [CHANGELOG.md](CHANGELOG.md). The current release is 0.1.0.
 
 ## License
 

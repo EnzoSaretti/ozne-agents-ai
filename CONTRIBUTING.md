@@ -1,0 +1,80 @@
+# Contributing to OZNE Agents AI
+
+Thank you for helping improve AI Agents Architect (`ozne-agents-ai`). This guide explains how the project is organized, how to make a change and what a change needs before it is merged.
+
+By participating you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md). Report security problems privately as described in [SECURITY.md](SECURITY.md), not in public issues.
+
+## Ways to Contribute
+
+- Report incorrect, outdated or unsafe guidance in the skill.
+- Propose or improve references, templates and worked examples.
+- Add behaviour eval cases that show where the skill gives poor advice.
+- Improve the install script, eval runner or tests.
+
+For anything larger than a small fix, open an issue first to agree on the approach.
+
+## Project Layout
+
+| Path | Contents |
+|---|---|
+| `SKILL.md` | Entry point and single source of truth for the workflow, Review Mode and output structure |
+| `references/` | Specialized knowledge, loaded on demand |
+| `templates/` | Deliverable templates |
+| `examples/` | Worked scenarios, from a hybrid workflow to a justified multi-agent system |
+| `evals/` | Behaviour eval cases |
+| `scripts/` | `install.mjs` (install and sync check) and `run-evals.mjs` (behaviour evals) |
+| `tests/` | Structural, installer and eval-grader tests |
+| `CLAUDE.md` | Instructions for contributors working with Claude Code |
+
+## Development Setup
+
+You need Git and Node.js (CI runs Node.js 22, 24 and 26). There are no dependencies to install.
+
+```bash
+git clone <repository-url> ozne-agents-ai
+cd ozne-agents-ai
+node --test                       # all tests, never calls Claude
+node scripts/install.mjs          # install your working copy into ~/.claude/skills/ozne-agents-ai
+node scripts/install.mjs --check  # confirm the installed copy matches your working copy
+```
+
+Start a new Claude Code session after installing so the updated skill is loaded.
+
+## Content Guidelines
+
+- **Simplest architecture first.** Guidance and examples must never recommend agents or multiple agents where a workflow or a single agent meets the requirements. A multi-agent example must state which simpler options failed and why.
+- **Single source of truth.** `SKILL.md` defines the workflow and output structure; other files link to it instead of restating it. Keep `SKILL.md` short and move detail into `references/`.
+- **No unsupported claims.** Do not state provider prices, limits, model capabilities or framework features as fixed facts. Hedge them, point to the official documentation and, where a claim matters, cite a source.
+- **Provider and framework neutral.** Compare options against requirements; do not favor a vendor.
+- **Security by design.** Examples must treat untrusted content as data, follow least privilege and show where humans approve sensitive actions. Do not overstate how safe a design is.
+- **English, consistent terminology.** Use the terms already used in `SKILL.md` and `references/`.
+- **Illustrative figures are labeled.** Numbers in examples are marked as illustrative, never presented as measured results.
+
+## Making a Change
+
+1. Create a branch from `main`.
+2. Make the change. If it changes how the skill should behave, add or update a case in `evals/cases.json`.
+3. Run `node --test` and make sure every test passes.
+4. Add an entry under `[Unreleased]` in [CHANGELOG.md](CHANGELOG.md).
+5. Open a pull request describing what changed, why, and how you verified it.
+
+### Behaviour Evals
+
+`node scripts/run-evals.mjs` sends each case to Claude through `claude -p` and consumes your Claude usage; a full run cost a few US dollars in December 2026. Use `--dry-run` to preview and `--case <id>` to run a single case. Running evals is encouraged for changes to `SKILL.md`, `references/architecture-selection.md` or the examples, but it is not required for every pull request. If you ran them, include the pass count in the pull request.
+
+## Pull Request Checklist
+
+- [ ] `node --test` passes.
+- [ ] New or moved files are linked from `SKILL.md` where they belong (the tests check this).
+- [ ] No duplicated guidance; links used instead.
+- [ ] Claims about external technologies are hedged or sourced.
+- [ ] CHANGELOG updated.
+- [ ] Eval cases added or updated if behaviour changed.
+
+## Commit Messages
+
+Use a short imperative subject line (for example "Add RAG evaluation checklist"), a blank line, then a body explaining what changed and why.
+
+## License
+
+By contributing, you agree that your contributions are licensed under the [MIT License](LICENSE).

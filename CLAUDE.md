@@ -93,6 +93,9 @@ ozne-agents-ai/
 ├── README.md
 ├── LICENSE
 ├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── SECURITY.md
+├── CODE_OF_CONDUCT.md
 ├── .gitignore
 ├── .gitattributes
 │

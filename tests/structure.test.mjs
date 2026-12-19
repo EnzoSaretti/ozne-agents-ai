@@ -161,7 +161,7 @@ test('Architecture workflow has the seven stages in order', () => {
 // --- Project structure ----------------------------------------------------
 
 test('required root files exist', () => {
-  for (const f of ['SKILL.md', 'README.md', 'LICENSE', 'CHANGELOG.md', 'CLAUDE.md', '.gitignore', '.gitattributes']) {
+  for (const f of ['SKILL.md', 'README.md', 'LICENSE', 'CHANGELOG.md', 'CLAUDE.md', '.gitignore', '.gitattributes', 'CONTRIBUTING.md', 'SECURITY.md', 'CODE_OF_CONDUCT.md']) {
     assert.ok(existsSync(join(ROOT, f)), `missing ${f}`);
   }
 });
@@ -262,4 +262,13 @@ test(`documentation uses the skill name ${SKILL_NAME}`, () => {
     .filter((f) => f !== 'CHANGELOG.md')
     .filter((f) => read(f).includes(OLD_SKILL_NAME));
   assert.deepEqual(stale, [], `old skill name still used in:\n${stale.join('\n')}`);
+});
+
+test('CHANGELOG has an Unreleased section and a dated semantic version, matched by the README', () => {
+  const changelog = read('CHANGELOG.md');
+  assert.match(changelog, /^## \[Unreleased\]$/m, 'CHANGELOG needs an [Unreleased] section');
+  const releases = [...changelog.matchAll(/^## \[(\d+\.\d+\.\d+)\] - (\d{4}-\d{2}-\d{2})$/gm)];
+  assert.ok(releases.length > 0, 'CHANGELOG needs at least one "## [x.y.z] - YYYY-MM-DD" release');
+  const latest = releases[0][1];
+  assert.match(read('README.md'), new RegExp(`current release is ${latest.replace(/\./g, '\\.')}\\b`), `README should name the current release ${latest}`);
 });
